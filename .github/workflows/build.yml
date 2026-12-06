@@ -1,0 +1,18 @@
+name: Build
+
+# 公開せずにパイプラインと dbt build だけを回す。一括ファイルが大きいので、PR では手で回す
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      # 共通のスクリプト (dataset-shared) を main で取得する
+      - run: git clone --depth=1 https://github.com/queria-io/dataset-shared.git shared
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: uv run python -c "import main; main.fetch()"
+      - run: uv run dbt build --profiles-dir ci

@@ -1,0 +1,61 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 会社の一覧
+description: |-
+  SEC に XBRL の財務データを提出している会社の一覧です。1 行が 1 社です。
+
+  - XBRL の値（company_facts）がある会社だけを収録しています。個人の提出者や XBRL を出していない会社は入っていません
+  - url は EDGAR の会社のページ（提出書類の一覧）です
+primary_key: [cik]
+sources: [submissions]
+columns:
+  - name: cik
+    title: CIK
+    description: SEC が提出者ごとに振る番号（Central Index Key）。10 桁で、先頭を 0 で埋めています
+  - name: name
+    title: 会社名
+  - name: entity_type
+    title: 種類
+    description: operating（事業会社）、investment（投資会社）、other など
+    dimension: categorical
+  - name: sic
+    title: SIC コード
+    description: 米国の標準産業分類（Standard Industrial Classification）の 4 桁
+    dimension: categorical
+  - name: sic_description
+    title: 業種
+    dimension: categorical
+  - name: tickers
+    title: ティッカー
+    description: 取引所のティッカーシンボルの一覧。exchanges と同じ並び
+  - name: exchanges
+    title: 取引所
+    description: Nasdaq、NYSE、OTC など。tickers と同じ並び
+  - name: ein
+    title: EIN
+    description: 米国の雇用主識別番号（Employer Identification Number）
+  - name: lei
+    title: LEI
+    description: 取引主体識別子（Legal Entity Identifier）
+  - name: category
+    title: 提出者の区分
+    description: Large accelerated filer、Non-accelerated filer など
+    dimension: categorical
+  - name: fiscal_year_end
+    title: 決算日
+    description: 事業年度の終わりの月日（MMDD）
+  - name: state_of_incorporation
+    title: 設立州
+    dimension: categorical
+  - name: state_of_incorporation_description
+    title: 設立州の名前
+  - name: phone
+    title: 電話番号
+  - name: website
+    title: ウェブサイト
+  - name: investor_website
+    title: 投資家向けウェブサイト
+  - name: url
+    title: EDGAR の会社のページ
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: source_file の sha256

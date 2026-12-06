@@ -1,0 +1,9 @@
+# PR のビルド確認用。公開ストレージには書かず、手元の DuckDB ファイルに作る
+us_filings:
+  target: default
+  outputs:
+    default:
+      type: duckdb
+      path: target/us_filings.duckdb
+      schema: main
+      threads: 1

@@ -1,0 +1,21 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 科目の一覧
+description: |-
+  company_facts に出てくる科目の一覧です。1 行が 1 科目です。taxonomy と tag で company_facts と結合します。
+
+  - ラベルと説明は英語です。会社によって少し違うことがあるので、最も多くの会社が使うものにしています
+primary_key: [taxonomy, tag]
+sources: [companyfacts]
+columns:
+  - name: taxonomy
+    title: タクソノミ
+    dimension: categorical
+  - name: tag
+    title: 科目
+  - name: label
+    title: ラベル
+  - name: description
+    title: 説明
+  - name: company_count
+    title: 会社の数
+    description: この科目の値がある会社の数

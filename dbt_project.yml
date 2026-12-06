@@ -1,0 +1,23 @@
+name: "us_filings"
+version: "1.0.0"
+
+profile: "us_filings"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  us_filings:
+    +database: us_filings
+    +materialized: table
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
