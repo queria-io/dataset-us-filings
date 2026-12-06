@@ -54,9 +54,14 @@ standards as (
 ),
 
 currencies as (
-    select accession_number, mode(unit) as currency
-    from facts
-    where unit similar to '[A-Z]{3}'
+    -- 数が同じ通貨があるときは USD、次に通貨コードの順で決める（mode は同数のとき結果が定まらない）
+    select accession_number, arg_max(unit, (n, unit = 'USD', unit)) as currency
+    from (
+        select accession_number, unit, count(*) as n
+        from facts
+        where unit similar to '[A-Z]{3}'
+        group by accession_number, unit
+    )
     group by accession_number
 ),
 
