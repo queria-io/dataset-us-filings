@@ -56,5 +56,3 @@ columns:
   - name: source_sha256
     title: 元のファイルの SHA-256
     description: source_file の sha256
-metrics:
-  - {name: value, expr: value}
