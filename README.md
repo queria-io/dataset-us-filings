@@ -7,6 +7,8 @@
 | `main.companies` | 会社の一覧。1 行が 1 社。CIK・会社名・業種（SIC）・ティッカー・取引所・決算日 |
 | `main.filings` | 提出書類の一覧。1 行が 1 社の 1 書類。様式（10-K・10-Q・8-K など）・提出日・受付日時・EDGAR のページの URL |
 | `main.company_facts` | 財務の値。1 行が 1 社の 1 科目・1 単位・1 期間の、1 書類での値 |
+| `main.company_financials` | 年次の財務。1 行が 1 社の 1 決算期。売上高・営業利益・純利益・総資産・キャッシュフロー・ROE など（EDINET の財務と同じ列名） |
+| `main.company_financial_history` | 年次の財務の公表履歴。1 行が 1 社の 1 書類（訂正を含む）。SEC が受け付けた日時 `disclosed_at` つき |
 | `main.concepts` | 科目の一覧。1 行が 1 科目。英語のラベルと説明 |
 | `main.source_file` | 取得したファイルの一覧 |
 
@@ -42,15 +44,18 @@ FROM us_filings.main.companies
 WHERE list_contains(tickers, 'MSFT');
 ```
 
-ある時点で公表済みだった値だけを使う（受付日時で絞る）:
+日次の時系列（ティッカー `ticker` と時刻 `ts` の列を持つ自分の表 `my_features.main.daily`）に、各時点で公表済みだった最新の決算をつなぐ。後の訂正や翌年の値は混ざりません:
 
 ```sql
-SELECT v.period_end, v.value, f.accepted_at
-FROM us_filings.main.company_facts AS v
-JOIN us_filings.main.filings AS f USING (cik, accession_number)
-WHERE v.cik = '0000320193' AND v.tag = 'NetIncomeLoss'
-  AND f.accepted_at <= TIMESTAMPTZ '2024-06-30 00:00:00+00'
-ORDER BY f.accepted_at;
+WITH history AS (
+  SELECT *, unnest(tickers) AS ticker
+  FROM us_filings.main.company_financial_history
+  QUALIFY period_end = max(period_end) OVER (PARTITION BY cik ORDER BY disclosed_at)
+)
+SELECT d.*, h.period_end, h.revenue, h.operating_income, h.net_income, h.roe, h.disclosed_at
+FROM my_features.main.daily AS d
+ASOF LEFT JOIN history AS h
+  ON d.ticker = h.ticker AND d.ts >= h.disclosed_at;
 ```
 
 ## 収録範囲の注意
@@ -58,6 +63,8 @@ ORDER BY f.accepted_at;
 - 財務の値は、XBRL で提出された 2009 年以降の書類のうち、タクソノミの標準の要素（us-gaap・ifrs-full・dei など）だけです。会社独自の要素は入っていません
 - 同じ期間の値が、その期の書類と翌年以降の書類（前期の比較の値・訂正）など複数の書類に出てきます。期間ごとに 1 つにするときは、`frame` の付いた値を使うか、書類の受付日時で選んでください
 - `fiscal_year`・`fiscal_period` は値の期間ではなく、値を書いた書類の会計年度と期です
+- `tickers` は今のティッカーです。過去にティッカーが変わった会社を古いティッカーで引くときは、`cik` で結合してください
+- 年次の財務は標準の要素だけから取るので、会社独自の要素で書いた値は NULL です。値は書類の通貨（`currency`）のままです
 - 会社の一覧は XBRL の値がある会社だけです。個人の提出者は入っていません
 - 提出書類の一覧は companies の会社の書類だけです
 - 毎日更新します。前日の提出分は、SEC が一括ファイルを作り直した後（米国東部時間の午前 3 時ごろ）に入ります
