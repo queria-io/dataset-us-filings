@@ -121,9 +121,3 @@ columns:
     description: 値を取った書類。filings・company_facts と結合します
   - name: url
     title: EDGAR の書類のページ
-metrics:
-  - {name: revenue, expr: revenue}
-  - {name: cost_of_sales, expr: cost_of_sales}
-  - {name: operating_income, expr: operating_income}
-  - {name: net_income, expr: net_income}
-  - {name: total_assets, expr: total_assets}
