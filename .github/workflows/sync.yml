@@ -1,0 +1,26 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  # 毎日 18 時 23 分 (JST)。SEC は一括ファイルを米国東部時間の午前 3 時ごろに作り直す。
+  # GitHub の定期実行は混む毎時 0 分に遅れやすいので、半端な分にする
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: us_filings
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

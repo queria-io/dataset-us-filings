@@ -1,0 +1,62 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 提出書類の一覧
+description: |-
+  companies の会社が SEC に提出した書類（10-K・10-Q・8-K など）の一覧です。1 行が 1 社の 1 書類です。
+
+  - 複数の会社が共同で提出した書類は、会社ごとに 1 行ずつあります
+  - accepted_at は SEC が書類を受け付けた日時（UTC）です。その書類の内容が公表された時刻として使えます
+  - url は EDGAR の書類のページ（Filing Index）、document_url は書類の本文のファイルです
+primary_key: [cik, accession_number]
+sources: [submissions]
+columns:
+  - name: cik
+    title: CIK
+    description: 提出した会社の CIK。companies と結合します
+  - name: accession_number
+    title: 受付番号
+    description: SEC が書類ごとに振る番号（Accession Number）。0000320193-25-000079 の形
+  - name: form
+    title: 様式
+    description: 10-K（年次報告書）、10-Q（四半期報告書）、8-K（臨時報告書）、10-K/A（10-K の訂正）など
+    dimension: categorical
+  - name: filing_date
+    title: 提出日
+  - name: report_date
+    title: 報告の基準日
+    description: 10-K・10-Q では対象期間の末日
+  - name: accepted_at
+    title: 受付日時
+    description: SEC が書類を受け付けた日時（UTC）
+  - name: act
+    title: 根拠法
+    description: 34（証券取引所法）、33（証券法）など
+    dimension: categorical
+  - name: file_number
+    title: ファイル番号
+  - name: film_number
+    title: フィルム番号
+  - name: items
+    title: 項目
+    description: 8-K で報告した項目の番号（2.02 は決算発表など）。カンマ区切り
+  - name: core_type
+    title: 本文の様式
+    description: 本文のファイルの様式。書類の様式（form）と違うことがある
+    dimension: categorical
+  - name: size
+    title: 大きさ
+    description: 書類のバイト数
+  - name: is_xbrl
+    title: XBRL あり
+  - name: is_inline_xbrl
+    title: インライン XBRL あり
+  - name: primary_document
+    title: 本文のファイル名
+  - name: primary_doc_description
+    title: 本文の説明
+  - name: url
+    title: EDGAR の書類のページ
+  - name: document_url
+    title: 本文の URL
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: source_file の sha256
