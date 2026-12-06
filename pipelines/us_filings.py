@@ -165,7 +165,7 @@ def table(rows: list[dict], schema: pa.Schema) -> pa.Table:
 
 
 def convert_chunk(args: tuple[str, list[str], str, int]) -> tuple[list[str], int]:
-    """companyfacts の会社 names を facts と concepts の Parquet に書く。CIK と行数を返す"""
+    """companyfacts の会社 names を facts と concepts の Parquet に書く。値のある会社の CIK と行数を返す"""
     zip_path, names, out, n = args
     with zipfile.ZipFile(zip_path) as z:
         docs = [json.loads(z.read(name)) for name in names]
@@ -174,7 +174,8 @@ def convert_chunk(args: tuple[str, list[str], str, int]) -> tuple[list[str], int
     concepts = table([row for d in docs for row in concept_rows(d)], CONCEPT_SCHEMA)
     pq.write_table(facts, f"{out}/facts/{n:04d}.parquet", compression="zstd")
     pq.write_table(concepts, f"{out}/concepts/{n:04d}.parquet", compression="zstd")
-    return [cik10(d["cik"]) for d in docs], facts.num_rows
+    # 値が 1 件も無い会社（facts が空の JSON）は会社の一覧にも入れない
+    return [cik10(d["cik"]) for d in docs if d.get("facts")], facts.num_rows
 
 
 def convert_facts(zip_path: Path, data: Path, workers: int) -> set[str]:
