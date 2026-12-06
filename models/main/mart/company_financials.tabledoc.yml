@@ -1,0 +1,121 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 年次の財務（会社×決算期）
+description: |-
+  companies の会社の年次の財務です。1 行が 1 社の 1 決算期です。年次報告書（10-K・20-F・40-F）の XBRL から、売上高・利益・総資産などを EDINET の財務（edinet の mart_company_financials）と同じ列名で取り出しています。
+
+  - 同じ決算期の書類が複数あるときは、訂正（/A）を除いて最後に受け付けた書類の値です。訂正後の値と、各時点で公表済みだった値は company_financial_history にあります
+  - 値は書類が書いたままです。会社をまたいで比べるときは currency と accounting_standard を揃えてください
+  - 期間の値は、期末に終わる 300〜400 日の期間の値です。比率は同じ書類の値から計算しています
+  - 科目の対応は seeds/financial_items.csv にあります。会社独自の要素は使っていないので、標準の要素で書いていない値は NULL です
+primary_key: [cik, period_end]
+sources: [companyfacts, submissions]
+columns:
+  - name: cik
+    title: CIK
+    description: companies と結合します
+  - name: name
+    title: 会社名
+  - name: tickers
+    title: ティッカー
+  - name: fiscal_year
+    title: 会計年度
+    description: 書類の会計年度（DocumentFiscalYearFocus）
+  - name: period_start
+    title: 期首
+  - name: period_end
+    title: 期末
+    description: 書類の基準日（filings の report_date）
+  - name: form
+    title: 様式
+    description: 10-K、20-F、40-F と、その訂正（/A）
+    dimension: categorical
+  - name: accounting_standard
+    title: 会計基準
+    description: us-gaap（米国基準）か ifrs-full（IFRS）
+    dimension: categorical
+  - name: currency
+    title: 通貨
+    description: 金額の通貨（USD、EUR、JPY など）
+    dimension: categorical
+  - name: revenue
+    title: 売上高
+    description: Revenues、RevenueFromContractWithCustomerExcludingAssessedTax など（IFRS は Revenue）
+  - name: cost_of_sales
+    title: 売上原価
+  - name: gross_profit
+    title: 売上総利益
+  - name: sga_expenses
+    title: 販売費及び一般管理費
+  - name: operating_income
+    title: 営業利益
+    description: OperatingIncomeLoss（IFRS は ProfitLossFromOperatingActivities）
+  - name: profit_before_tax
+    title: 税引前利益
+  - name: net_income
+    title: 純利益
+    description: 親会社株主に帰属する純利益（NetIncomeLoss）。無ければ非支配持分を含む ProfitLoss
+  - name: total_assets
+    title: 総資産
+  - name: current_assets
+    title: 流動資産
+  - name: total_liabilities
+    title: 負債合計
+    description: 会社が Liabilities の要素に付けた値。負債の一部だけに付けている会社がある
+  - name: current_liabilities
+    title: 流動負債
+  - name: net_assets
+    title: 純資産
+    description: 非支配持分を含む株主資本。無ければ StockholdersEquity
+  - name: owners_equity
+    title: 株主資本
+    description: 親会社の株主に帰属する持分（StockholdersEquity）
+  - name: cash_and_equivalents
+    title: 現金及び現金同等物
+  - name: operating_cash_flow
+    title: 営業キャッシュフロー
+  - name: investing_cash_flow
+    title: 投資キャッシュフロー
+  - name: financing_cash_flow
+    title: 財務キャッシュフロー
+  - name: capital_expenditure
+    title: 設備投資
+    description: 有形固定資産の取得による支出。正の値
+  - name: depreciation
+    title: 減価償却費
+  - name: research_and_development_expenses
+    title: 研究開発費
+  - name: total_issued_shares
+    title: 発行済株式数
+    description: CommonStockSharesIssued
+  - name: basic_eps
+    title: 1 株当たり純利益（基本）
+    description: currency 建て
+  - name: dividend_per_share
+    title: 1 株当たり配当
+    description: 宣言された配当。currency 建て
+  - name: operating_margin
+    title: 営業利益率
+    description: operating_income / revenue
+  - name: roe
+    title: ROE
+    description: net_income / 期首と期末の owners_equity の平均
+  - name: roa
+    title: ROA
+    description: net_income / 期首と期末の total_assets の平均
+  - name: equity_ratio
+    title: 自己資本比率
+    description: owners_equity / total_assets
+  - name: revenue_growth
+    title: 増収率
+    description: revenue / 前期の revenue - 1。前期の値は同じ書類のもの
+  - name: accession_number
+    title: 受付番号
+    description: 値を取った書類。filings・company_facts と結合します
+  - name: url
+    title: EDGAR の書類のページ
+metrics:
+  - {name: revenue, expr: revenue}
+  - {name: cost_of_sales, expr: cost_of_sales}
+  - {name: operating_income, expr: operating_income}
+  - {name: net_income, expr: net_income}
+  - {name: total_assets, expr: total_assets}
