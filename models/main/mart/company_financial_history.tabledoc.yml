@@ -9,6 +9,9 @@ description: |-
 primary_key: [cik, accession_number]
 sources: [companyfacts, submissions]
 columns:
+  - name: shard
+    title: CIK の下 3 桁
+    description: ファイルを分ける単位。CIK から 1 社を引くときに、読むファイルを決める
   - name: cik
     title: CIK
     description: companies と結合します
