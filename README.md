@@ -8,7 +8,7 @@
 | `main.filings` | 提出書類の一覧。1 行が 1 社の 1 書類。様式（10-K・10-Q・8-K など）・提出日・受付日時・EDGAR のページの URL |
 | `main.company_facts` | 財務の値。1 行が 1 社の 1 科目・1 単位・1 期間の、1 書類での値 |
 | `main.company_financials` | 年次の財務。1 行が 1 社の 1 決算期。売上高・営業利益・純利益・総資産・キャッシュフロー・ROE など（EDINET の財務と同じ列名） |
-| `main.company_financial_history` | 年次の財務の公表履歴。1 行が 1 社の 1 書類（訂正を含む）。SEC が受け付けた日時 `disclosed_at` つき |
+| `main.company_financial_history` | 年次の財務の公表履歴。1 行が 1 社の 1 書類（訂正を含む）。SEC が受け付けた日時 `disclosed_at` つき。CIK の下 3 桁（`shard`）ごとのファイルに分け、CIK の順に並べる |
 | `main.concepts` | 科目の一覧。1 行が 1 科目。英語のラベルと説明 |
 | `main.source_file` | 取得したファイルの一覧 |
 

@@ -21,3 +21,12 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+      # CIK から 1 社の履歴を引く API (queria-io/profile) は DuckLake のカタログを読まず、Parquet を Range で
+      # 直接読む。CIK の下 3 桁 (shard) ごとのファイルに分け、1 スレッドで書いて CIK の並びを保つ
+      mart:
+        company_financial_history:
+          +partitioned_by: shard
+          +pre-hook:
+            - "SET threads = 1"
+          +post-hook:
+            - "RESET threads"

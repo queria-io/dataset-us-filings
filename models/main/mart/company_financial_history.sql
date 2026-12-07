@@ -107,6 +107,8 @@ wide as (
 )
 
 select
+    -- CIK から引くときに読むファイル (CIK の下 3 桁ごとに分けて書く。dbt_project.yml)
+    right(a.cik, 3) as shard,
     a.cik,
     c.name,
     c.tickers,
