@@ -1,7 +1,7 @@
 {# 取得したファイルの一覧。1 行が 1 つのファイル #}
 
 select
-    url,
+    url as source_url,
     'https://www.sec.gov/search-filings/edgar-application-programming-interfaces' as page_url,
     sha256,
     bytes,
@@ -10,4 +10,4 @@ select
     etag,
     last_modified
 from {{ ref('stg_source_file') }}
-order by url
+order by source_url

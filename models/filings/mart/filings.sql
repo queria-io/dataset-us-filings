@@ -2,7 +2,7 @@
 
 select
     f.*,
-    {{ filing_url('f.cik', 'f.accession_number') }} as url,
+    {{ filing_url('f.cik', 'f.accession_number') }} as source_url,
     case when f.primary_document is not null then
         'https://www.sec.gov/Archives/edgar/data/' || cast(cast(f.cik as bigint) as varchar)
         || '/' || replace(f.accession_number, '-', '') || '/' || f.primary_document
