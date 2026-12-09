@@ -139,6 +139,8 @@ def fact_columns(docs: list[dict]) -> dict[str, list]:
         for taxonomy, tags in (d.get("facts") or {}).items():
             for tag, concept in tags.items():
                 for unit, values in concept.get("units", {}).items():
+                    # 同じ値が同じ書類の分としてすべての項目まで同じまま 2 回入っている会社がある。1 件にする
+                    values = list({tuple(v.get(key) for key in FACT_KEYS): v for v in values}.values())
                     n = len(values)
                     columns["cik"] += [cik] * n
                     columns["taxonomy"] += [taxonomy] * n
