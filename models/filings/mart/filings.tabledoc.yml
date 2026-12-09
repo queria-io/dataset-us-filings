@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 提出書類の一覧
-description: |-
-  companies の会社が SEC に提出した書類（10-K・10-Q・8-K など）の一覧です。1 行が 1 社の 1 書類です。
+title:
+  ja: 提出書類の一覧
+  en: Filings
+description:
+  ja: |-
+    companies の会社が SEC に提出した書類（10-K・10-Q・8-K など）の一覧です。1 行が 1 社の 1 書類です。
 
-  - 複数の会社が共同で提出した書類は、会社ごとに 1 行ずつあります
-  - accepted_at は SEC が書類を受け付けた日時（UTC）です。その書類の内容が公表された時刻として使えます
-  - source_url は EDGAR の書類のページ（Filing Index）、document_url は書類の本文のファイルです
+    - 複数の会社が共同で提出した書類は、会社ごとに 1 行ずつあります
+    - accepted_at は SEC が書類を受け付けた日時（UTC）です。その書類の内容が公表された時刻として使えます
+    - source_url は EDGAR の書類のページ（Filing Index）、document_url は書類の本文のファイルです
+  en: |-
+    A list of the documents (10-K, 10-Q, 8-K, and others) that the companies in companies filed with the SEC. One row is one filing of one company.
+
+    - A filing submitted jointly by several companies has one row for each company.
+    - accepted_at is the date and time (UTC) when the SEC accepted the filing. You can use it as the time when the content of the filing became public.
+    - source_url is the EDGAR page of the filing (the Filing Index), and document_url is the file of the main document.
 primary_key: [cik, accession_number]
 sources: [submissions]
 columns:
