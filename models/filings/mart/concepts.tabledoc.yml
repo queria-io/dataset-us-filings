@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 科目の一覧
-description: |-
-  company_facts に出てくる科目の一覧です。1 行が 1 科目です。taxonomy と tag で company_facts と結合します。
+title:
+  ja: 科目の一覧
+  en: Concepts
+description:
+  ja: |-
+    company_facts に出てくる科目の一覧です。1 行が 1 科目です。taxonomy と tag で company_facts と結合します。
 
-  - ラベルと説明は英語です。会社によって少し違うことがあるので、最も多くの会社が使うものにしています
+    - ラベルと説明は英語です。会社によって少し違うことがあるので、最も多くの会社が使うものにしています
+  en: |-
+    A list of the concepts that appear in company_facts. One row is one concept. Join with company_facts on taxonomy and tag.
+
+    - Labels and descriptions are in English. They differ slightly between companies, so the table uses the ones that the most companies use.
 primary_key: [taxonomy, tag]
 sources: [companyfacts]
 columns:

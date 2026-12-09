@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 会社の一覧
-description: |-
-  SEC に XBRL の財務データを提出している会社の一覧です。1 行が 1 社です。
+title:
+  ja: 会社の一覧
+  en: Companies
+description:
+  ja: |-
+    SEC に XBRL の財務データを提出している会社の一覧です。1 行が 1 社です。
 
-  - XBRL の値（company_facts）がある会社だけを収録しています。個人の提出者や XBRL を出していない会社は入っていません
-  - source_url は EDGAR の会社のページ（提出書類の一覧）です
+    - XBRL の値（company_facts）がある会社だけを収録しています。個人の提出者や XBRL を出していない会社は入っていません
+    - source_url は EDGAR の会社のページ（提出書類の一覧）です
+  en: |-
+    A list of the companies that file XBRL financial data with the SEC. One row is one company.
+
+    - Only companies that have XBRL values (company_facts) are included. Individual filers and companies that do not file XBRL are not included.
+    - source_url is the EDGAR page of the company (the list of its filings).
 primary_key: [cik]
 sources: [submissions]
 columns:
