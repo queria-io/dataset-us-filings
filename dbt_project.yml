@@ -7,16 +7,24 @@ model-paths: ["models"]
 test-paths: ["tests"]
 macro-paths: ["macros", "shared/macros"]
 
+vars:
+  public_names: true
+
 clean-targets:
   - "target"
   - "dbt_packages"
+
+seeds:
+  us_filings:
+    # 科目の対応表も公開名のスキーマに置く（main は使わない）
+    +schema: filings
 
 models:
   us_filings:
     +database: us_filings
     +materialized: table
     # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
-    main:
+    filings:
       raw:
         +materialized: ephemeral
       stg:

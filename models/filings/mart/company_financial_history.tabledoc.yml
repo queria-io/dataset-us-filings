@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 年次の財務の公表履歴
-description: |-
-  年次報告書（10-K・20-F・40-F）と、その訂正の財務の値です。1 行が 1 社の 1 書類で、SEC が書類を受け付けた日時（disclosed_at）を持ちます。列は company_financials と同じです。
+title:
+  ja: 年次の財務の公表履歴
+  en: Annual financial disclosure history
+description:
+  ja: |-
+    年次報告書（10-K・20-F・40-F）と、その訂正の財務の値です。1 行が 1 社の 1 書類で、SEC が書類を受け付けた日時（disclosed_at）を持ちます。列は company_financials と同じです。
 
-  - ある時刻に公表済みだった値は、disclosed_at がその時刻以前の行のうち、同じ期末で最後の行です。手元の日次の時系列と ASOF JOIN でつなぐと、その時点では知り得なかった値（後の訂正や翌年の組み替え）を混ぜずに済みます
-  - 売上高・総資産・純利益のどれも書いていない書類（役員報酬などだけを直した 10-K/A など）は含めません
-  - 訂正の書類は、直した部分の値だけを書いていることがあります。書いていない値は NULL です
+    - ある時刻に公表済みだった値は、disclosed_at がその時刻以前の行のうち、同じ期末で最後の行です。手元の日次の時系列と ASOF JOIN で結合すると、その時点では把握できなかった値（後の訂正や翌年の組み替え）が混ざりません
+    - 売上高・総資産・純利益のどれも書いていない書類（役員報酬などだけを直した 10-K/A など）は含めません
+    - 訂正の書類は、直した部分の値だけを書いていることがあります。書いていない値は NULL です
+  en: |-
+    The financial values of annual reports (10-K, 20-F, and 40-F) and their amendments. One row is one filing of one company, with the date and time the SEC accepted the filing (disclosed_at). The columns are the same as in company_financials.
+
+    - The value that had been disclosed at a given time is the last row, for the same period end, whose disclosed_at is at or before that time. If you join it with your own daily time series using an ASOF JOIN, values that were not yet known at that time (later amendments and next-year restatements) do not get mixed in.
+    - Filings that report none of revenue, total assets, and net income (such as a 10-K/A that amends only executive compensation) are not included.
+    - An amendment may report only the values it changed. Values it does not report are NULL.
 primary_key: [cik, accession_number]
 sources: [companyfacts, submissions]
 columns:
@@ -122,5 +131,5 @@ columns:
   - name: accession_number
     title: 受付番号
     description: 値を取った書類。filings・company_facts と結合します
-  - name: url
+  - name: source_url
     title: EDGAR の書類のページ

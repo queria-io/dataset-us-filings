@@ -2,7 +2,7 @@
 
 select
     f.*,
-    {{ filing_url('f.cik', 'f.accession_number') }} as url,
+    {{ filing_url('f.cik', 'f.accession_number') }} as source_url,
     s.sha256 as source_sha256
 from {{ ref('stg_company_facts') }} as f
 cross join (select sha256 from {{ ref('stg_source_file') }} where name = 'companyfacts') as s

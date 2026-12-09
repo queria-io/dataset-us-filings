@@ -1,0 +1,70 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 財務の値（XBRL）
+  en: Financial facts (XBRL)
+description:
+  ja: |-
+    companies の会社が 10-K・10-Q などの XBRL に書いた財務の値です。1 行が 1 社の 1 科目・1 単位・1 期間の、1 書類での値です。
+
+    - 科目は US GAAP（us-gaap）、IFRS（ifrs-full）、表紙の情報（dei）などのタクソノミの標準の要素だけです。会社独自の要素は入っていません
+    - 同じ期間の値が、その期の書類と翌年の書類（前期の比較の値）など、複数の書類に出てきます。accession_number で区別します
+    - 損益など期間の値は period_start と period_end、残高など時点の値は period_end だけを持ちます
+    - fiscal_year と fiscal_period は、値の期間ではなく、その値を書いた書類の会計年度と期です
+    - frame は、SEC が暦の期間（CY2024、CY2024Q1、CY2024Q4I など）に当てはめた値にだけ付きます。同じ frame の値は会社ごとに 1 つで、会社をまたいで比べるのに使えます
+    - source_url は値を書いた書類の EDGAR のページです
+  en: |-
+    The financial values that the companies in companies wrote in XBRL in Forms 10-K, 10-Q, and others. One row is the value of one company for one concept, one unit, and one period, in one filing.
+
+    - The concepts are only the standard elements of taxonomies such as US GAAP (us-gaap), IFRS (ifrs-full), and cover page information (dei). Company-specific elements are not included.
+    - The same period's value appears in several filings, such as the filing for that period and the next year's filing (as a prior-period comparison value). Use accession_number to tell them apart.
+    - A value for a period, such as profit or loss, has period_start and period_end. A value at a point in time, such as a balance, has only period_end.
+    - fiscal_year and fiscal_period are the fiscal year and period of the filing that reported the value, not the period of the value itself.
+    - frame is set only on values that the SEC assigned to a calendar period (such as CY2024, CY2024Q1, and CY2024Q4I). A frame has one value per company, so you can use it to compare across companies.
+    - source_url is the EDGAR page of the filing that reported the value.
+primary_key: [cik, taxonomy, tag, unit, period_start, period_end, accession_number]
+sources: [companyfacts]
+columns:
+  - name: cik
+    title: CIK
+    description: companies と結合します
+  - name: taxonomy
+    title: タクソノミ
+    description: us-gaap、ifrs-full、dei、srt など
+    dimension: categorical
+  - name: tag
+    title: 科目
+    description: タクソノミの要素名（Revenues、NetIncomeLoss など）。ラベルは concepts にあります
+  - name: unit
+    title: 単位
+    description: USD、shares、USD/shares、pure など
+    dimension: categorical
+  - name: period_start
+    title: 期間の始め
+    description: 時点の値では NULL
+  - name: period_end
+    title: 期間の終わり
+  - name: value
+    title: 値
+  - name: accession_number
+    title: 受付番号
+    description: 値を書いた書類。filings と cik・accession_number で結合します
+  - name: fiscal_year
+    title: 書類の会計年度
+  - name: fiscal_period
+    title: 書類の期
+    description: FY（通期）、Q1〜Q3 など
+    dimension: categorical
+  - name: form
+    title: 様式
+    description: 値を書いた書類の様式（10-K、10-Q など）
+    dimension: categorical
+  - name: filed_date
+    title: 提出日
+  - name: frame
+    title: 暦の期間
+    description: CY2024（暦年の期間の値）、CY2024Q1（四半期）、CY2024Q4I（時点の値）など
+  - name: source_url
+    title: EDGAR の書類のページ
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: source_files の sha256
