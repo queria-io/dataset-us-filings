@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: us_filings
-title: 米国企業の開示データ
-description: |-
-  米国証券取引委員会（SEC）の EDGAR に提出された、米国の上場会社などの財務データと提出書類の一覧です。10-K・10-Q などの XBRL に書かれた財務の値（company_facts）、会社の一覧（companies）、提出書類の一覧（filings）、科目の一覧（concepts）の 4 つのテーブルにしています。
+title:
+  ja: 米国企業の開示データ
+  en: U.S. Company Filings Data
+description:
+  ja: |-
+    米国証券取引委員会（SEC）の EDGAR に提出された、米国の上場会社などの財務データと提出書類の一覧です。10-K・10-Q などの XBRL に書かれた財務の値（company_facts）、会社の一覧（companies）、提出書類の一覧（filings）、科目の一覧（concepts）の 4 つのテーブルにしています。
 
-  出典：U.S. Securities and Exchange Commission, EDGAR（companyfacts.zip・submissions.zip）。Queria が加工したもので、SEC が内容を保証するものではありません。
+    出典：U.S. Securities and Exchange Commission, EDGAR（companyfacts.zip・submissions.zip）。Queria が加工したもので、SEC が内容を保証するものではありません。
+  en: |-
+    Financial data and a list of filings of U.S. listed companies and others, submitted to EDGAR of the U.S. Securities and Exchange Commission (SEC). It has four tables: the financial values written in XBRL in Forms 10-K, 10-Q and others (company_facts), a list of companies (companies), a list of filings (filings), and a list of accounting concepts (concepts).
+
+    Source: U.S. Securities and Exchange Commission, EDGAR (companyfacts.zip and submissions.zip). Processed by Queria. The SEC does not guarantee the content.
 topics:
   - SEC
   - EDGAR
