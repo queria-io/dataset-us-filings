@@ -111,5 +111,5 @@ columns:
   - name: accession_number
     title: 受付番号
     description: 値を取った書類。filings・company_facts と結合します
-  - name: url
+  - name: source_url
     title: EDGAR の書類のページ

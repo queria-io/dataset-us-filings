@@ -4,13 +4,13 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `main.companies` | 会社の一覧。1 行が 1 社。CIK・会社名・業種（SIC）・ティッカー・取引所・決算日 |
-| `main.filings` | 提出書類の一覧。1 行が 1 社の 1 書類。様式（10-K・10-Q・8-K など）・提出日・受付日時・EDGAR のページの URL |
-| `main.company_facts` | 財務の値。1 行が 1 社の 1 科目・1 単位・1 期間の、1 書類での値 |
-| `main.company_financials` | 年次の財務。1 行が 1 社の 1 決算期。売上高・営業利益・純利益・総資産・キャッシュフロー・ROE など（EDINET の財務と同じ列名） |
-| `main.company_financial_history` | 年次の財務の公表履歴。1 行が 1 社の 1 書類（訂正を含む）。SEC が受け付けた日時 `disclosed_at` つき。CIK の下 3 桁（`shard`）ごとのファイルに分け、CIK の順に並べる |
-| `main.concepts` | 科目の一覧。1 行が 1 科目。英語のラベルと説明 |
-| `main.source_file` | 取得したファイルの一覧 |
+| `filings.companies` | 会社の一覧。1 行が 1 社。CIK・会社名・業種（SIC）・ティッカー・取引所・決算日 |
+| `filings.filings` | 提出書類の一覧。1 行が 1 社の 1 書類。様式（10-K・10-Q・8-K など）・提出日・受付日時・EDGAR のページの URL |
+| `filings.company_facts` | 財務の値。1 行が 1 社の 1 科目・1 単位・1 期間の、1 書類での値 |
+| `filings.company_financials` | 年次の財務。1 行が 1 社の 1 決算期。売上高・営業利益・純利益・総資産・キャッシュフロー・ROE など（EDINET の財務と同じ列名） |
+| `filings.company_financial_history` | 年次の財務の公表履歴。1 行が 1 社の 1 書類（訂正を含む）。SEC が受け付けた日時 `disclosed_at` つき。CIK の下 3 桁（`shard`）ごとのファイルに分け、CIK の順に並べる |
+| `filings.concepts` | 科目の一覧。1 行が 1 科目。英語のラベルと説明 |
+| `filings.source_files` | 取得したファイルの一覧 |
 
 ## 出典と利用条件
 
@@ -25,8 +25,8 @@
 Apple（CIK 0000320193）の 10-K の売上高の推移:
 
 ```sql
-SELECT period_start, period_end, value, filed_date, url
-FROM us_filings.main.company_facts
+SELECT period_start, period_end, value, filed_date, source_url
+FROM us_filings.filings.company_facts
 WHERE cik = '0000320193'
   AND taxonomy = 'us-gaap'
   AND tag = 'RevenueFromContractWithCustomerExcludingAssessedTax'
@@ -40,7 +40,7 @@ ORDER BY period_end;
 
 ```sql
 SELECT cik, name, tickers, exchanges
-FROM us_filings.main.companies
+FROM us_filings.filings.companies
 WHERE list_contains(tickers, 'MSFT');
 ```
 
@@ -49,7 +49,7 @@ WHERE list_contains(tickers, 'MSFT');
 ```sql
 WITH history AS (
   SELECT *, unnest(tickers) AS ticker
-  FROM us_filings.main.company_financial_history
+  FROM us_filings.filings.company_financial_history
   QUALIFY period_end = max(period_end) OVER (PARTITION BY cik ORDER BY disclosed_at)
 )
 SELECT d.*, h.period_end, h.revenue, h.operating_income, h.net_income, h.roe, h.disclosed_at

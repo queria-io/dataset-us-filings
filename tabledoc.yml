@@ -58,6 +58,6 @@ temporal_coverage: {start: "2009-04-15", end: null}
 spatial_coverage: [US]
 update_frequency: daily
 schemas:
-  - name: main
+  - name: filings
     title: 米国企業の開示データ
 synonyms: [SEC, EDGAR, 米国株, 10-K, 10-Q, XBRL, 財務, 決算]

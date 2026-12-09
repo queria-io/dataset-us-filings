@@ -4,7 +4,7 @@ description: |-
   SEC に XBRL の財務データを提出している会社の一覧です。1 行が 1 社です。
 
   - XBRL の値（company_facts）がある会社だけを収録しています。個人の提出者や XBRL を出していない会社は入っていません
-  - url は EDGAR の会社のページ（提出書類の一覧）です
+  - source_url は EDGAR の会社のページ（提出書類の一覧）です
 primary_key: [cik]
 sources: [submissions]
 columns:
@@ -54,8 +54,8 @@ columns:
     title: ウェブサイト
   - name: investor_website
     title: 投資家向けウェブサイト
-  - name: url
+  - name: source_url
     title: EDGAR の会社のページ
   - name: source_sha256
     title: 元のファイルの SHA-256
-    description: source_file の sha256
+    description: source_files の sha256

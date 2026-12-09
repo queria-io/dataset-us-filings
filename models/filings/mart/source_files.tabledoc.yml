@@ -6,8 +6,8 @@ description: |-
   - ほかのテーブルの source_sha256 が、この sha256 に当たります
 primary_key: [sha256]
 columns:
-  - name: url
-    title: URL
+  - name: source_url
+    title: 出典の URL
     description: 取得した URL
   - name: page_url
     title: 掲載ページの URL

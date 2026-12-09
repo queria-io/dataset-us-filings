@@ -18,7 +18,7 @@
 {% set priors = ['revenue', 'total_assets', 'owners_equity'] %}
 
 with annual as (
-    select cik, accession_number, form, report_date, accepted_at, url
+    select cik, accession_number, form, report_date, accepted_at, source_url
     from {{ ref('filings') }}
     where form in ('10-K', '10-K/A', '20-F', '20-F/A', '40-F', '40-F/A')
       and report_date is not null
@@ -132,7 +132,7 @@ select
     round(w.owners_equity / nullif(w.total_assets, 0), 4) as equity_ratio,
     round(w.revenue / nullif(w.revenue_prior, 0) - 1, 4) as revenue_growth,
     a.accession_number,
-    a.url
+    a.source_url
 from annual as a
 join wide as w using (accession_number)
 join standards as s using (accession_number)
