@@ -59,5 +59,7 @@ spatial_coverage: [US]
 update_frequency: daily
 schemas:
   - name: filings
-    title: 米国企業の開示データ
+    title:
+      ja: 米国企業の開示データ
+      en: US company filings
 synonyms: [SEC, EDGAR, 米国株, 10-K, 10-Q, XBRL, 財務, 決算]
