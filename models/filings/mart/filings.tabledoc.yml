@@ -20,52 +20,108 @@ sources: [submissions]
 columns:
   - name: cik
     title: CIK
-    description: 提出した会社の CIK。companies と結合します
+    description:
+      ja: 提出した会社の CIK。companies と結合します
+      en: CIK of the filing company. Joins with companies
   - name: accession_number
-    title: 受付番号
-    description: SEC が書類ごとに振る番号（Accession Number）。0000320193-25-000079 の形
+    title:
+      ja: 受付番号
+      en: Acceptance number
+    description:
+      ja: SEC が書類ごとに振る番号（Accession Number）。0000320193-25-000079 の形
+      en: Number the SEC assigns to each document (Accession Number). In the form 0000320193-25-000079
   - name: form
-    title: 様式
-    description: 10-K（年次報告書）、10-Q（四半期報告書）、8-K（臨時報告書）、10-K/A（10-K の訂正）など
+    title:
+      ja: 様式
+      en: Style
+    description:
+      ja: 10-K（年次報告書）、10-Q（四半期報告書）、8-K（臨時報告書）、10-K/A（10-K の訂正）など
+      en: 10-K (annual report), 10-Q (quarterly report), 8-K (current report), 10-K/A (amendment of 10-K), etc.
     dimension: categorical
   - name: filing_date
-    title: 提出日
+    title:
+      ja: 提出日
+      en: Submission date
   - name: report_date
-    title: 報告の基準日
-    description: 10-K・10-Q では対象期間の末日
+    title:
+      ja: 報告の基準日
+      en: Reporting reference date
+    description:
+      ja: 10-K・10-Q では対象期間の末日
+      en: For 10-K and 10-Q, the last day of the covered period
   - name: accepted_at
-    title: 受付日時
-    description: SEC が書類を受け付けた日時（UTC）
+    title:
+      ja: 受付日時
+      en: Acceptance date and time
+    description:
+      ja: SEC が書類を受け付けた日時（UTC）
+      en: Date and time the SEC accepted the document (UTC)
   - name: act
-    title: 根拠法
-    description: 34（証券取引所法）、33（証券法）など
+    title:
+      ja: 根拠法
+      en: Enabling law
+    description:
+      ja: 34（証券取引所法）、33（証券法）など
+      en: 34 (Securities and Exchange Act), 33 (Securities Act), etc.
     dimension: categorical
   - name: file_number
-    title: ファイル番号
+    title:
+      ja: ファイル番号
+      en: File number
   - name: film_number
-    title: フィルム番号
+    title:
+      ja: フィルム番号
+      en: Film number
   - name: items
-    title: 項目
-    description: 8-K で報告した項目の番号（2.02 は決算発表など）。カンマ区切り
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 8-K で報告した項目の番号（2.02 は決算発表など）。カンマ区切り
+      en: Item numbers reported in the 8-K (2.02 is earnings announcements, etc.). Comma-separated
   - name: core_type
-    title: 本文の様式
-    description: 本文のファイルの様式。書類の様式（form）と違うことがある
+    title:
+      ja: 本文の様式
+      en: Body text format
+    description:
+      ja: 本文のファイルの様式。書類の様式（form）と違うことがある
+      en: Format of the body file. May differ from the form of the document (form)
     dimension: categorical
   - name: size
-    title: 大きさ
-    description: 書類のバイト数
+    title:
+      ja: 大きさ
+      en: Size
+    description:
+      ja: 書類のバイト数
+      en: Number of bytes of the document
   - name: is_xbrl
-    title: XBRL あり
+    title:
+      ja: XBRL あり
+      en: Has XBRL
   - name: is_inline_xbrl
-    title: インライン XBRL あり
+    title:
+      ja: インライン XBRL あり
+      en: Has inline XBRL
   - name: primary_document
-    title: 本文のファイル名
+    title:
+      ja: 本文のファイル名
+      en: Body text file name
   - name: primary_doc_description
-    title: 本文の説明
+    title:
+      ja: 本文の説明
+      en: Body text description
   - name: source_url
-    title: EDGAR の書類のページ
+    title:
+      ja: EDGAR の書類のページ
+      en: EDGAR filing page
   - name: document_url
-    title: 本文の URL
+    title:
+      ja: 本文の URL
+      en: Body text URL
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
