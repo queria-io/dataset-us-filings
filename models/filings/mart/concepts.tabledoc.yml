@@ -15,14 +15,26 @@ primary_key: [taxonomy, tag]
 sources: [companyfacts]
 columns:
   - name: taxonomy
-    title: タクソノミ
+    title:
+      ja: タクソノミ
+      en: Taxonomy
     dimension: categorical
   - name: tag
-    title: 科目
+    title:
+      ja: 科目
+      en: Account item
   - name: label
-    title: ラベル
+    title:
+      ja: ラベル
+      en: Label
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: company_count
-    title: 会社の数
-    description: この科目の値がある会社の数
+    title:
+      ja: 会社の数
+      en: Number of companies
+    description:
+      ja: この科目の値がある会社の数
+      en: Number of companies that have a value for this account item

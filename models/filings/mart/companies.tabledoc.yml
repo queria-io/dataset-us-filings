@@ -18,52 +18,102 @@ sources: [submissions]
 columns:
   - name: cik
     title: CIK
-    description: SEC が提出者ごとに振る番号（Central Index Key）。10 桁で、先頭を 0 で埋めています
+    description:
+      ja: SEC が提出者ごとに振る番号（Central Index Key）。10 桁で、先頭を 0 で埋めています
+      en: Number the SEC assigns to each filer (Central Index Key). 10 digits, padded with leading 0s
   - name: name
-    title: 会社名
+    title:
+      ja: 会社名
+      en: Company name
   - name: entity_type
-    title: 種類
-    description: operating（事業会社）、investment（投資会社）、other など
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: operating（事業会社）、investment（投資会社）、other など
+      en: operating (operating company), investment (investment company), other, etc.
     dimension: categorical
   - name: sic
-    title: SIC コード
-    description: 米国の標準産業分類（Standard Industrial Classification）の 4 桁
+    title:
+      ja: SIC コード
+      en: SIC code
+    description:
+      ja: 米国の標準産業分類（Standard Industrial Classification）の 4 桁
+      en: 4-digit U.S. Standard Industrial Classification
     dimension: categorical
   - name: sic_description
-    title: 業種
+    title:
+      ja: 業種
+      en: Industry
     dimension: categorical
   - name: tickers
-    title: ティッカー
-    description: 取引所のティッカーシンボルの一覧。exchanges と同じ並び
+    title:
+      ja: ティッカー
+      en: Ticker
+    description:
+      ja: 取引所のティッカーシンボルの一覧。exchanges と同じ並び
+      en: List of stock exchange ticker symbols. Same order as exchanges
   - name: exchanges
-    title: 取引所
-    description: Nasdaq、NYSE、OTC など。tickers と同じ並び
+    title:
+      ja: 取引所
+      en: Exchange
+    description:
+      ja: Nasdaq、NYSE、OTC など。tickers と同じ並び
+      en: Nasdaq, NYSE, OTC, etc. Same order as tickers
   - name: ein
     title: EIN
-    description: 米国の雇用主識別番号（Employer Identification Number）
+    description:
+      ja: 米国の雇用主識別番号（Employer Identification Number）
+      en: U.S. Employer Identification Number
   - name: lei
     title: LEI
-    description: 取引主体識別子（Legal Entity Identifier）
+    description:
+      ja: 取引主体識別子（Legal Entity Identifier）
+      en: Legal Entity Identifier
   - name: category
-    title: 提出者の区分
-    description: Large accelerated filer、Non-accelerated filer など
+    title:
+      ja: 提出者の区分
+      en: Filer category
+    description:
+      ja: Large accelerated filer、Non-accelerated filer など
+      en: Large accelerated filer, Non-accelerated filer, etc.
     dimension: categorical
   - name: fiscal_year_end
-    title: 決算日
-    description: 事業年度の終わりの月日（MMDD）
+    title:
+      ja: 決算日
+      en: Account closing date
+    description:
+      ja: 事業年度の終わりの月日（MMDD）
+      en: Month and day of the end of the fiscal year (MMDD)
   - name: state_of_incorporation
-    title: 設立州
+    title:
+      ja: 設立州
+      en: State of incorporation
     dimension: categorical
   - name: state_of_incorporation_description
-    title: 設立州の名前
+    title:
+      ja: 設立州の名前
+      en: Name of state of incorporation
   - name: phone
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: website
-    title: ウェブサイト
+    title:
+      ja: ウェブサイト
+      en: Website
   - name: investor_website
-    title: 投資家向けウェブサイト
+    title:
+      ja: 投資家向けウェブサイト
+      en: Investor relations website
   - name: source_url
-    title: EDGAR の会社のページ
+    title:
+      ja: EDGAR の会社のページ
+      en: EDGAR company page
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files

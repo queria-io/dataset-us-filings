@@ -26,45 +26,93 @@ sources: [companyfacts]
 columns:
   - name: cik
     title: CIK
-    description: companies と結合します
+    description:
+      ja: companies と結合します
+      en: Joins with companies
   - name: taxonomy
-    title: タクソノミ
-    description: us-gaap、ifrs-full、dei、srt など
+    title:
+      ja: タクソノミ
+      en: Taxonomy
+    description:
+      ja: us-gaap、ifrs-full、dei、srt など
+      en: us-gaap, ifrs-full, dei, srt, etc.
     dimension: categorical
   - name: tag
-    title: 科目
-    description: タクソノミの要素名（Revenues、NetIncomeLoss など）。ラベルは concepts にあります
+    title:
+      ja: 科目
+      en: Account item
+    description:
+      ja: タクソノミの要素名（Revenues、NetIncomeLoss など）。ラベルは concepts にあります
+      en: Taxonomy element name (Revenues, NetIncomeLoss, etc.). Labels are in concepts
   - name: unit
-    title: 単位
-    description: USD、shares、USD/shares、pure など
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: USD、shares、USD/shares、pure など
+      en: USD, shares, USD/shares, pure, etc.
     dimension: categorical
   - name: period_start
-    title: 期間の始め
-    description: 時点の値では NULL
+    title:
+      ja: 期間の始め
+      en: Start of period
+    description:
+      ja: 時点の値では NULL
+      en: NULL for point-in-time values
   - name: period_end
-    title: 期間の終わり
+    title:
+      ja: 期間の終わり
+      en: End of period
   - name: value
-    title: 値
+    title:
+      ja: 値
+      en: Value
   - name: accession_number
-    title: 受付番号
-    description: 値を書いた書類。filings と cik・accession_number で結合します
+    title:
+      ja: 受付番号
+      en: Acceptance number
+    description:
+      ja: 値を書いた書類。filings と cik・accession_number で結合します
+      en: Document in which the value was written. Joins to filings on cik and accession_number
   - name: fiscal_year
-    title: 書類の会計年度
+    title:
+      ja: 書類の会計年度
+      en: Fiscal year of the document
   - name: fiscal_period
-    title: 書類の期
-    description: FY（通期）、Q1〜Q3 など
+    title:
+      ja: 書類の期
+      en: Period of the document
+    description:
+      ja: FY（通期）、Q1〜Q3 など
+      en: FY (full year), Q1-Q3, etc.
     dimension: categorical
   - name: form
-    title: 様式
-    description: 値を書いた書類の様式（10-K、10-Q など）
+    title:
+      ja: 様式
+      en: Style
+    description:
+      ja: 値を書いた書類の様式（10-K、10-Q など）
+      en: Form type of the document in which the value was written (10-K, 10-Q, etc.)
     dimension: categorical
   - name: filed_date
-    title: 提出日
+    title:
+      ja: 提出日
+      en: Submission date
   - name: frame
-    title: 暦の期間
-    description: CY2024（暦年の期間の値）、CY2024Q1（四半期）、CY2024Q4I（時点の値）など
+    title:
+      ja: 暦の期間
+      en: Calendar period
+    description:
+      ja: CY2024（暦年の期間の値）、CY2024Q1（四半期）、CY2024Q4I（時点の値）など
+      en: CY2024 (value for a calendar year period), CY2024Q1 (quarter), CY2024Q4I (value at a point in time), etc.
   - name: source_url
-    title: EDGAR の書類のページ
+    title:
+      ja: EDGAR の書類のページ
+      en: EDGAR filing page
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files

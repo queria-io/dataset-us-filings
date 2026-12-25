@@ -19,117 +19,243 @@ primary_key: [cik, accession_number]
 sources: [companyfacts, submissions]
 columns:
   - name: shard
-    title: CIK の下 3 桁
-    description: ファイルを分ける単位。CIK から 1 社を引くときに、読むファイルを決める
+    title:
+      ja: CIK の下 3 桁
+      en: Last 3 digits of CIK
+    description:
+      ja: ファイルを分ける単位。CIK から 1 社を引くときに、読むファイルを決める
+      en: Unit for splitting files. Determines which file to read when looking up 1 company by CIK
   - name: cik
     title: CIK
-    description: companies と結合します
+    description:
+      ja: companies と結合します
+      en: Joins with companies
   - name: name
-    title: 会社名
+    title:
+      ja: 会社名
+      en: Company name
   - name: tickers
-    title: ティッカー
+    title:
+      ja: ティッカー
+      en: Ticker
   - name: fiscal_year
-    title: 会計年度
-    description: 書類の会計年度（DocumentFiscalYearFocus）
+    title:
+      ja: 会計年度
+      en: Fiscal year
+    description:
+      ja: 書類の会計年度（DocumentFiscalYearFocus）
+      en: Fiscal year of the document (DocumentFiscalYearFocus)
   - name: period_start
-    title: 期首
+    title:
+      ja: 期首
+      en: Beginning of period
   - name: period_end
-    title: 期末
-    description: 書類の基準日（filings の report_date）
+    title:
+      ja: 期末
+      en: End of period
+    description:
+      ja: 書類の基準日（filings の report_date）
+      en: Reference date of the document (report_date in filings)
   - name: disclosed_at
-    title: 公表日時
-    description: SEC が書類を受け付けた日時（UTC）。filings の accepted_at
+    title:
+      ja: 公表日時
+      en: Publication date and time
+    description:
+      ja: SEC が書類を受け付けた日時（UTC）。filings の accepted_at
+      en: Date and time the SEC accepted the document (UTC). accepted_at of filings
   - name: superseded_at
-    title: 次の公表日時
-    description: 同じ会社・同じ期末の次の書類の受付日時。最新の行は NULL
+    title:
+      ja: 次の公表日時
+      en: Next publication date and time
+    description:
+      ja: 同じ会社・同じ期末の次の書類の受付日時。最新の行は NULL
+      en: Receipt date and time of the next filing by the same company for the same period end. NULL for the latest row
   - name: is_amendment
-    title: 訂正か
-    description: 10-K/A・20-F/A・40-F/A なら true
+    title:
+      ja: 訂正か
+      en: Whether a correction
+    description:
+      ja: 10-K/A・20-F/A・40-F/A なら true
+      en: true for 10-K/A, 20-F/A and 40-F/A
   - name: form
-    title: 様式
-    description: 10-K、20-F、40-F と、その訂正（/A）
+    title:
+      ja: 様式
+      en: Style
+    description:
+      ja: 10-K、20-F、40-F と、その訂正（/A）
+      en: 10-K, 20-F, 40-F and their amendments (/A)
     dimension: categorical
   - name: accounting_standard
-    title: 会計基準
-    description: us-gaap（米国基準）か ifrs-full（IFRS）
+    title:
+      ja: 会計基準
+      en: Accounting standards
+    description:
+      ja: us-gaap（米国基準）か ifrs-full（IFRS）
+      en: us-gaap (US GAAP) or ifrs-full (IFRS)
     dimension: categorical
   - name: currency
-    title: 通貨
-    description: 金額の通貨（USD、EUR、JPY など）
+    title:
+      ja: 通貨
+      en: Currency
+    description:
+      ja: 金額の通貨（USD、EUR、JPY など）
+      en: Currency of the amount (USD, EUR, JPY, etc.)
     dimension: categorical
   - name: revenue
-    title: 売上高
-    description: Revenues、RevenueFromContractWithCustomerExcludingAssessedTax など（IFRS は Revenue）
+    title:
+      ja: 売上高
+      en: Net sales
+    description:
+      ja: Revenues、RevenueFromContractWithCustomerExcludingAssessedTax など（IFRS は Revenue）
+      en: Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, etc. (Revenue for IFRS)
   - name: cost_of_sales
-    title: 売上原価
+    title:
+      ja: 売上原価
+      en: Cost of sales
   - name: gross_profit
-    title: 売上総利益
+    title:
+      ja: 売上総利益
+      en: Gross profit
   - name: sga_expenses
-    title: 販売費及び一般管理費
+    title:
+      ja: 販売費及び一般管理費
+      en: Selling, general and administrative expenses
   - name: operating_income
-    title: 営業利益
-    description: OperatingIncomeLoss（IFRS は ProfitLossFromOperatingActivities）
+    title:
+      ja: 営業利益
+      en: Operating profit
+    description:
+      ja: OperatingIncomeLoss（IFRS は ProfitLossFromOperatingActivities）
+      en: OperatingIncomeLoss (ProfitLossFromOperatingActivities for IFRS)
   - name: profit_before_tax
-    title: 税引前利益
+    title:
+      ja: 税引前利益
+      en: Profit before tax
   - name: net_income
-    title: 純利益
-    description: 親会社株主に帰属する純利益（NetIncomeLoss）。無ければ非支配持分を含む ProfitLoss
+    title:
+      ja: 純利益
+      en: Net profit
+    description:
+      ja: 親会社株主に帰属する純利益（NetIncomeLoss）。無ければ非支配持分を含む ProfitLoss
+      en: Net income attributable to owners of the parent (NetIncomeLoss). If absent, ProfitLoss including non-controlling interests
   - name: total_assets
-    title: 総資産
+    title:
+      ja: 総資産
+      en: Total assets
   - name: current_assets
-    title: 流動資産
+    title:
+      ja: 流動資産
+      en: Current assets
   - name: total_liabilities
-    title: 負債合計
-    description: 会社が Liabilities の要素に付けた値。負債の一部だけに付けている会社がある
+    title:
+      ja: 負債合計
+      en: Total liabilities
+    description:
+      ja: 会社が Liabilities の要素に付けた値。負債の一部だけに付けている会社がある
+      en: Value the company attached to the Liabilities element. Some companies attach it to only part of the liabilities
   - name: current_liabilities
-    title: 流動負債
+    title:
+      ja: 流動負債
+      en: Current liabilities
   - name: net_assets
-    title: 純資産
-    description: 非支配持分を含む株主資本。無ければ StockholdersEquity
+    title:
+      ja: 純資産
+      en: Net assets
+    description:
+      ja: 非支配持分を含む株主資本。無ければ StockholdersEquity
+      en: Shareholders' equity including non-controlling interests. If absent, StockholdersEquity
   - name: owners_equity
-    title: 株主資本
-    description: 親会社の株主に帰属する持分（StockholdersEquity）
+    title:
+      ja: 株主資本
+      en: Shareholders' equity
+    description:
+      ja: 親会社の株主に帰属する持分（StockholdersEquity）
+      en: Equity attributable to owners of the parent (StockholdersEquity)
   - name: cash_and_equivalents
-    title: 現金及び現金同等物
+    title:
+      ja: 現金及び現金同等物
+      en: Cash and cash equivalents
   - name: operating_cash_flow
-    title: 営業キャッシュフロー
+    title:
+      ja: 営業キャッシュフロー
+      en: Operating cash flow
   - name: investing_cash_flow
-    title: 投資キャッシュフロー
+    title:
+      ja: 投資キャッシュフロー
+      en: Investment cash flow
   - name: financing_cash_flow
-    title: 財務キャッシュフロー
+    title:
+      ja: 財務キャッシュフロー
+      en: Financing cash flow
   - name: capital_expenditure
-    title: 設備投資
-    description: 有形固定資産の取得による支出。正の値
+    title:
+      ja: 設備投資
+      en: Capital investment
+    description:
+      ja: 有形固定資産の取得による支出。正の値
+      en: Purchase of property, plant and equipment. Positive value
   - name: depreciation
-    title: 減価償却費
+    title:
+      ja: 減価償却費
+      en: Depreciation expense
   - name: research_and_development_expenses
-    title: 研究開発費
+    title:
+      ja: 研究開発費
+      en: Research and development expenses
   - name: total_issued_shares
-    title: 発行済株式数
+    title:
+      ja: 発行済株式数
+      en: Number of issued shares
     description: CommonStockSharesIssued
   - name: basic_eps
-    title: 1 株当たり純利益（基本）
-    description: currency 建て
+    title:
+      ja: 1 株当たり純利益（基本）
+      en: Net income per share (basic)
+    description:
+      ja: currency 建て
+      en: Denominated in currency
   - name: dividend_per_share
-    title: 1 株当たり配当
-    description: 宣言された配当。currency 建て
+    title:
+      ja: 1 株当たり配当
+      en: Dividend per share
+    description:
+      ja: 宣言された配当。currency 建て
+      en: Declared dividend. Denominated in currency
   - name: operating_margin
-    title: 営業利益率
+    title:
+      ja: 営業利益率
+      en: Operating margin
     description: operating_income / revenue
   - name: roe
     title: ROE
-    description: net_income / 期首と期末の owners_equity の平均
+    description:
+      ja: net_income / 期首と期末の owners_equity の平均
+      en: net_income / average of owners_equity at the beginning and end of the period
   - name: roa
     title: ROA
-    description: net_income / 期首と期末の total_assets の平均
+    description:
+      ja: net_income / 期首と期末の total_assets の平均
+      en: net_income / average of total_assets at the beginning and end of the period
   - name: equity_ratio
-    title: 自己資本比率
+    title:
+      ja: 自己資本比率
+      en: Equity ratio
     description: owners_equity / total_assets
   - name: revenue_growth
-    title: 増収率
-    description: revenue / 前期の revenue - 1。前期の値は同じ書類のもの
+    title:
+      ja: 増収率
+      en: Revenue growth rate
+    description:
+      ja: revenue / 前期の revenue - 1。前期の値は同じ書類のもの
+      en: revenue / previous period's revenue - 1. The previous period value is from the same document
   - name: accession_number
-    title: 受付番号
-    description: 値を取った書類。filings・company_facts と結合します
+    title:
+      ja: 受付番号
+      en: Acceptance number
+    description:
+      ja: 値を取った書類。filings・company_facts と結合します
+      en: Document from which the value was taken. Joins to filings and company_facts
   - name: source_url
-    title: EDGAR の書類のページ
+    title:
+      ja: EDGAR の書類のページ
+      en: EDGAR filing page
