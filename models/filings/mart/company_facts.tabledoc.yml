@@ -19,7 +19,6 @@ description:
     - fiscal_year and fiscal_period are the fiscal year and period of the filing that reported the value, not the period of the value itself
 
     Other notes are in the guide for this table.
-primary_key: [cik, taxonomy, tag, unit, period_start, period_end, accession_number]
 sources: [companyfacts]
 columns:
   - name: cik
