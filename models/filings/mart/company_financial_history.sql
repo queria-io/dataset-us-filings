@@ -15,7 +15,9 @@
                     'profit_before_tax', 'net_income', 'operating_cash_flow', 'investing_cash_flow',
                     'financing_cash_flow', 'capital_expenditure', 'depreciation',
                     'research_and_development_expenses', 'basic_eps', 'dividend_per_share'] %}
-{% set priors = ['revenue', 'total_assets', 'owners_equity'] %}
+{# 親会社の持分を補うときに読むだけで、列にはしない #}
+{% set helpers = ['non_controlling_interests'] %}
+{% set priors = ['revenue', 'total_assets', 'net_assets', 'owners_equity'] + helpers %}
 
 with annual as (
     select cik, accession_number, form, report_date, accepted_at, source_url
@@ -79,7 +81,7 @@ picked as (
     where f.period is not null
       and f.taxonomy = s.accounting_standard
       and case
-          when f.item in ({{ "'" ~ instants | join("', '") ~ "'" }}) then f.period_start is null
+          when f.item in ({{ "'" ~ (instants + helpers) | join("', '") ~ "'" }}) then f.period_start is null
           else f.days between 300 and 400
       end
       and case
@@ -96,7 +98,7 @@ wide as (
         max(fiscal_year) as fiscal_year,
         min(period_start) filter (where item = 'revenue' and period = 'current') as revenue_period_start,
         min(period_start) filter (where period = 'current') as any_period_start,
-        {% for item in instants + durations %}
+        {% for item in instants + durations + helpers %}
         max(value) filter (where item = '{{ item }}' and period = 'current') as {{ item }},
         {% endfor %}
         {% for item in priors %}
@@ -104,6 +106,23 @@ wide as (
         {% endfor %}
     from picked
     group by accession_number
+),
+
+-- IFRS では、非支配持分の無い会社の多くが、親会社の持分の要素を使わず資本合計（Equity）だけを書く。
+-- 非支配持分の値が無いか 0 の書類は、資本合計を親会社の持分とする
+completed as (
+    select w.* replace (
+        coalesce(w.owners_equity, case
+            when s.accounting_standard = 'ifrs-full' and coalesce(w.non_controlling_interests, 0) = 0
+                then w.net_assets
+        end) as owners_equity,
+        coalesce(w.owners_equity_prior, case
+            when s.accounting_standard = 'ifrs-full' and coalesce(w.non_controlling_interests_prior, 0) = 0
+                then w.net_assets_prior
+        end) as owners_equity_prior
+    )
+    from wide as w
+    join standards as s using (accession_number)
 )
 
 select
@@ -134,7 +153,7 @@ select
     a.accession_number,
     a.source_url
 from annual as a
-join wide as w using (accession_number)
+join completed as w using (accession_number)
 join standards as s using (accession_number)
 join currencies as cur using (accession_number)
 join {{ ref('companies') }} as c using (cik)

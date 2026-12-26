@@ -4,7 +4,7 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `filings.companies` | 会社の一覧。1 行が 1 社。CIK・会社名・業種（SIC）・ティッカー・取引所・決算日 |
+| `filings.companies` | 会社の一覧。1 行が 1 社。CIK・会社名・業種（SIC）・ティッカー・取引所・決算日・主な事業所の国 |
 | `filings.filings` | 提出書類の一覧。1 行が 1 社の 1 書類。様式（10-K・10-Q・8-K など）・提出日・受付日時・EDGAR のページの URL |
 | `filings.company_facts` | 財務の値。1 行が 1 社の 1 科目・1 単位・1 期間の、1 書類での値 |
 | `filings.company_financials` | 年次の財務。1 行が 1 社の 1 決算期。売上高・営業利益・純利益・総資産・キャッシュフロー・ROE など（EDINET の財務と同じ列名） |

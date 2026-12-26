@@ -84,6 +84,7 @@ COMPANY_KEYS = [
     "phone",
     "website",
     "investorWebsite",
+    "businessCountry",
 ]
 COMPANY_SCHEMA = pa.schema(
     [(k, pa.string()) for k in COMPANY_KEYS]
@@ -198,9 +199,16 @@ def as_text(v) -> str | None:
     return None if v is None or v == "" else str(v)
 
 
+def business_country(d: dict) -> str | None:
+    """主な事業所の住所の、EDGAR の州・国のコード。国外の住所は countryCode か stateOrCountry のどちらかに入っている"""
+    address = (d.get("addresses") or {}).get("business") or {}
+    return as_text(address.get("countryCode")) or as_text(address.get("stateOrCountry"))
+
+
 def company_row(d: dict) -> dict:
     return {
         **{k: as_text(d.get(k)) for k in COMPANY_KEYS},
+        "businessCountry": business_country(d),
         "cik": cik10(d["cik"]),
         "tickers": d.get("tickers") or [],
         "exchanges": [e or "" for e in d.get("exchanges") or []],
