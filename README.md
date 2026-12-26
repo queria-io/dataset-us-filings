@@ -9,6 +9,8 @@
 | `filings.company_facts` | 財務の値。1 行が 1 社の 1 科目・1 単位・1 期間の、1 書類での値 |
 | `filings.company_financials` | 年次の財務。1 行が 1 社の 1 決算期。売上高・営業利益・純利益・総資産・キャッシュフロー・ROE など（EDINET の財務と同じ列名） |
 | `filings.company_financial_history` | 年次の財務の公表履歴。1 行が 1 社の 1 書類（訂正を含む）。SEC が受け付けた日時 `disclosed_at` つき。CIK の下 3 桁（`shard`）ごとのファイルに分け、CIK の順に並べる |
+| `filings.company_financial_checks` | 1 行が 1 件の検算の不一致。`company_financials` の総資産 = 負債 + 純資産 + 一時的な資本、売上総利益 = 売上高 - 売上原価 が合わなかったもの |
+| `filings.company_financial_check_summary` | 1 行が 1 検算・1 会計年度・1 会計基準。検算で比べた件数と合わなかった件数 |
 | `filings.concepts` | 科目の一覧。1 行が 1 科目。英語のラベルと説明 |
 | `filings.source_files` | 取得したファイルの一覧 |
 
@@ -64,8 +66,30 @@ ASOF LEFT JOIN history AS h
 - 同じ期間の値が、その期の書類と翌年以降の書類（前期の比較の値・訂正）など複数の書類に出てきます。期間ごとに 1 つにするときは、`frame` の付いた値を使うか、書類の受付日時で選んでください
 - `fiscal_year`・`fiscal_period` は値の期間ではなく、値を書いた書類の会計年度と期です
 - `tickers` は今のティッカーです。過去にティッカーが変わった会社を古いティッカーで引くときは、`cik` で結合してください
+- 親会社と子会社が共同で提出した書類の数字は、SEC の一括ファイルで付いている会社（多くは親会社）だけに入れています。数字の付いていない子会社は、年次の財務に行がありません
 - 年次の財務は標準の要素だけから取るので、会社独自の要素で書いた値は NULL です。値は書類の通貨（`currency`）のままです
 - SEC の一括ファイルに、財務の値がまだ入っていない書類があります（表紙の情報だけがあるか、何もありません）。2026 年に提出された IFRS の 20-F は、約半分がこの状態です（2026 年 12 月時点）。この書類の決算期は年次の財務に出てきません。`filings.filings` には入っています
 - 会社の一覧は XBRL の値がある会社だけです。個人の提出者は入っていません
 - 提出書類の一覧は companies の会社の書類だけです
 - 毎日更新します。前日の提出分は、SEC が一括ファイルを作り直した後（米国東部時間の午前 3 時ごろ）に入ります
+
+## 数字の検証
+
+`company_financials` の値を、同じ書類の中で合うはずの数字と比べています。合わない値も、直したり消したりせずに会社が書いたまま載せます。
+
+- 総資産 = 負債 + 純資産 + 一時的な資本（償還可能な株式など、米国基準で負債にも純資産にも入れない金額）
+- 売上総利益 = 売上高 - 売上原価
+
+合わなかった値は `company_financial_checks` に 1 件 1 行で、比べた件数と合わなかった件数は `company_financial_check_summary` にあります。ビルドのたびに `tests/` の検査が次のことも確かめます。
+
+- 総資産の検算が 95% 以上の決算期で合うこと
+- 値が、その会社の数字として SEC の一括ファイルに入っていること
+- 純利益が、SEC が暦の年に割り当てた値と 99% 以上で一致すること
+- 会計年度が期末の年と 1 年を超えて違わないこと
+
+```sql
+SELECT check_name, sum(compared_rows) AS compared,
+  round(1 - sum(mismatched_rows) / sum(compared_rows), 4) AS match_rate
+FROM us_filings.filings.company_financial_check_summary
+GROUP BY check_name;
+```

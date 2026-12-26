@@ -5,12 +5,14 @@
    値は、その書類が XBRL に書いた、書類の基準日（report_date）に終わる期間の値。期間の値は 300〜400 日の
    期間のものだけを使う（四半期の値を混ぜない）。前期の値（ROE・ROA・増収率の計算に使う）は、同じ書類の
    330〜400 日前に終わる期間の値。科目は seeds/financial_items.csv の、書類の会計基準（IFRS の要素が
-   1 つでもあれば ifrs-full、無ければ us-gaap）の要素のうち priority の小さいもの。
+   1 つでもあれば ifrs-full、無ければ us-gaap）の要素のうち priority の小さいもの（売上高だけは revenue_ranked の順）。
    金額は書類で最も多く使われている通貨の値だけを使う。
+   親子で共同提出した書類は、提出者ごとに 1 行ずつ filings にある。値はどの会社のものかが company_facts の cik で
+   決まるので、書類の番号だけでなく cik も合わせて引く（子会社の行に親会社の値を入れない）。
    売上高・総資産・純利益のどれも無い書類（10-K/A で役員報酬などだけを直したものなど）は含めない #}
 
 {% set instants = ['total_assets', 'current_assets', 'total_liabilities', 'current_liabilities', 'net_assets',
-                   'owners_equity', 'cash_and_equivalents', 'total_issued_shares'] %}
+                   'owners_equity', 'temporary_equity', 'cash_and_equivalents', 'total_issued_shares'] %}
 {% set durations = ['revenue', 'cost_of_sales', 'gross_profit', 'sga_expenses', 'operating_income',
                     'profit_before_tax', 'net_income', 'operating_cash_flow', 'investing_cash_flow',
                     'financing_cash_flow', 'capital_expenditure', 'depreciation',
@@ -28,10 +30,12 @@ with annual as (
 
 facts as (
     select
+        a.cik,
         a.accession_number,
         i.item,
         i.priority,
         f.taxonomy,
+        f.tag,
         f.unit,
         f.value,
         f.fiscal_year,
@@ -49,35 +53,31 @@ facts as (
 
 standards as (
     select
+        cik,
         accession_number,
         if(bool_or(taxonomy = 'ifrs-full'), 'ifrs-full', 'us-gaap') as accounting_standard
     from facts
-    group by accession_number
+    group by cik, accession_number
 ),
 
 currencies as (
     -- 数が同じ通貨があるときは USD、次に通貨コードの順で決める（mode は同数のとき結果が定まらない）
-    select accession_number, arg_max(unit, (n, unit = 'USD', unit)) as currency
+    select cik, accession_number, arg_max(unit, (n, unit = 'USD', unit)) as currency
     from (
-        select accession_number, unit, count(*) as n
+        select cik, accession_number, unit, count(*) as n
         from facts
         where unit similar to '[A-Z]{3}'
-        group by accession_number, unit
+        group by cik, accession_number, unit
     )
-    group by accession_number
+    group by cik, accession_number
 ),
 
-picked as (
-    select
-        f.accession_number,
-        f.item,
-        f.period,
-        arg_min(f.value, (f.priority, abs(coalesce(f.days, 0) - 365))) as value,
-        arg_min(f.period_start, (f.priority, abs(coalesce(f.days, 0) - 365))) as period_start,
-        max(f.fiscal_year) as fiscal_year
+-- 書類の会計基準・通貨の値のうち、期間の長さが合うもの
+selected as (
+    select f.*
     from facts as f
-    join standards as s using (accession_number)
-    join currencies as c using (accession_number)
+    join standards as s using (cik, accession_number)
+    join currencies as c using (cik, accession_number)
     where f.period is not null
       and f.taxonomy = s.accounting_standard
       and case
@@ -89,11 +89,89 @@ picked as (
           when f.item in ('basic_eps', 'dividend_per_share') then f.unit = c.currency || '/shares'
           else f.unit = c.currency
       end
-    group by f.accession_number, f.item, f.period
+),
+
+by_priority as (
+    select
+        cik,
+        accession_number,
+        item,
+        period,
+        min(priority) as priority,
+        arg_min(value, (priority, abs(coalesce(days, 0) - 365))) as value,
+        arg_min(period_start, (priority, abs(coalesce(days, 0) - 365))) as period_start,
+        max(fiscal_year) as fiscal_year
+    from selected
+    where item <> 'revenue'
+    group by cik, accession_number, item, period
+),
+
+-- 売上高は、Revenues などの要素を売上高の一部（その他の収入、1 事業の売上高、0 など）に付ける会社があるので、
+-- priority だけでは決めない。売上高の要素が 1 書類に複数あるときは、次の順で選ぶ。
+--   1. 売上高 - 売上原価 = 売上総利益 が成り立つ要素（売上高の 1% まで認める）
+--   2. いちばん大きい要素の半分以上ある要素。物品税などを含む売上高は、比べる相手にしない
+--   3. priority の小さい要素
+revenue_values as (
+    select
+        cik,
+        accession_number,
+        period,
+        priority,
+        any_value(tag) = 'RevenueFromContractWithCustomerIncludingAssessedTax' as is_tax_included,
+        arg_min(value, abs(days - 365)) as value,
+        arg_min(period_start, abs(days - 365)) as period_start,
+        max(fiscal_year) as fiscal_year
+    from selected
+    where item = 'revenue'
+    group by cik, accession_number, period, priority
+),
+
+revenue_ranked as (
+    select
+        r.*,
+        coalesce(abs(r.value - c.value - g.value) <= abs(r.value) * 0.01, false) as is_matched,
+        coalesce(
+            r.value < 0.5 * max(r.value) filter (where not r.is_tax_included) over (
+                partition by r.cik, r.accession_number, r.period
+            ),
+            false
+        ) as is_part
+    from revenue_values as r
+    left join by_priority as c
+        on r.cik = c.cik and r.accession_number = c.accession_number and r.period = c.period and c.item = 'cost_of_sales'
+    left join by_priority as g
+        on r.cik = g.cik and r.accession_number = g.accession_number and r.period = g.period and g.item = 'gross_profit'
+),
+
+current_revenue as (
+    select cik, accession_number, arg_min(priority, (not is_matched, is_part, priority)) as priority
+    from revenue_ranked
+    where period = 'current'
+    group by cik, accession_number
+),
+
+-- 前期の売上高は、増収率が同じ要素どうしの比になるよう、当期と同じ要素の値を先に使う
+picked as (
+    select * from by_priority
+
+    union all by name
+
+    select
+        r.cik,
+        r.accession_number,
+        'revenue' as item,
+        r.period,
+        arg_min(r.value, (r.priority is distinct from c.priority, not r.is_matched, r.is_part, r.priority)) as value,
+        arg_min(r.period_start, (r.priority is distinct from c.priority, not r.is_matched, r.is_part, r.priority)) as period_start,
+        max(r.fiscal_year) as fiscal_year
+    from revenue_ranked as r
+    left join current_revenue as c using (cik, accession_number)
+    group by r.cik, r.accession_number, r.period
 ),
 
 wide as (
     select
+        cik,
         accession_number,
         max(fiscal_year) as fiscal_year,
         min(period_start) filter (where item = 'revenue' and period = 'current') as revenue_period_start,
@@ -105,7 +183,7 @@ wide as (
         max(value) filter (where item = '{{ item }}' and period = 'prior') as {{ item }}_prior{{ "," if not loop.last }}
         {% endfor %}
     from picked
-    group by accession_number
+    group by cik, accession_number
 ),
 
 -- IFRS では、非支配持分の無い会社の多くが、親会社の持分の要素を使わず資本合計（Equity）だけを書く。
@@ -122,7 +200,7 @@ completed as (
         end) as owners_equity_prior
     )
     from wide as w
-    join standards as s using (accession_number)
+    join standards as s using (cik, accession_number)
 )
 
 select
@@ -131,7 +209,12 @@ select
     a.cik,
     c.name,
     c.tickers,
-    w.fiscal_year,
+    -- 会社が書いた会計年度には、日付の通し番号や年の打ち間違い、NULL がある。期末の年と 1 年を超えて違うときと
+    -- NULL のときは、期末から決める。1 月と 2 月初めに終わる決算期は前の年とする（書いてある書類の多数に合わせる）
+    case
+        when abs(w.fiscal_year - year(a.report_date)) <= 1 then w.fiscal_year
+        else year(a.report_date - 35)
+    end::integer as fiscal_year,
     coalesce(w.revenue_period_start, w.any_period_start) as period_start,
     a.report_date as period_end,
     a.accepted_at as disclosed_at,
@@ -153,9 +236,9 @@ select
     a.accession_number,
     a.source_url
 from annual as a
-join completed as w using (accession_number)
-join standards as s using (accession_number)
-join currencies as cur using (accession_number)
+join completed as w using (cik, accession_number)
+join standards as s using (cik, accession_number)
+join currencies as cur using (cik, accession_number)
 join {{ ref('companies') }} as c using (cik)
 where coalesce(w.revenue, w.total_assets, w.net_income) is not null
 order by a.cik, a.report_date, a.accepted_at
