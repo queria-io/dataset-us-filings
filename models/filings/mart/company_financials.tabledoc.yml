@@ -143,8 +143,8 @@ columns:
       ja: 株主資本
       en: Shareholders' equity
     description:
-      ja: 親会社の株主に帰属する持分（StockholdersEquity）
-      en: Equity attributable to owners of the parent (StockholdersEquity)
+      ja: 親会社の株主に帰属する持分（StockholdersEquity）。IFRS で非支配持分の無い会社が資本合計だけを書いた書類は、資本合計の値
+      en: Equity attributable to owners of the parent (StockholdersEquity). For IFRS filings that report only total equity and have no non-controlling interests, the total equity
   - name: cash_and_equivalents
     title:
       ja: 現金及び現金同等物
@@ -176,6 +176,9 @@ columns:
     title:
       ja: 研究開発費
       en: Research and development expenses
+    description:
+      ja: 買収で取得した仕掛中の研究開発（IPR&D）の費用を除いた値があればその値、無ければ ResearchAndDevelopmentExpense
+      en: Excludes acquired in-process research and development when that figure is reported; otherwise ResearchAndDevelopmentExpense
   - name: total_issued_shares
     title:
       ja: 発行済株式数

@@ -7,6 +7,7 @@ revenue,us-gaap,SalesRevenueGoodsNet,5
 revenue,us-gaap,RevenuesNetOfInterestExpense,6
 revenue,ifrs-full,Revenue,1
 revenue,ifrs-full,RevenueFromContractsWithCustomers,2
+revenue,ifrs-full,RevenueFromSaleOfGoods,3
 cost_of_sales,us-gaap,CostOfRevenue,1
 cost_of_sales,us-gaap,CostOfGoodsAndServicesSold,2
 cost_of_sales,us-gaap,CostOfGoodsSold,3
@@ -37,6 +38,7 @@ net_assets,us-gaap,StockholdersEquity,2
 net_assets,ifrs-full,Equity,1
 owners_equity,us-gaap,StockholdersEquity,1
 owners_equity,ifrs-full,EquityAttributableToOwnersOfParent,1
+non_controlling_interests,ifrs-full,NoncontrollingInterests,1
 cash_and_equivalents,us-gaap,CashAndCashEquivalentsAtCarryingValue,1
 cash_and_equivalents,us-gaap,CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,2
 cash_and_equivalents,ifrs-full,CashAndCashEquivalents,1
@@ -55,7 +57,8 @@ depreciation,us-gaap,DepreciationDepletionAndAmortization,1
 depreciation,us-gaap,DepreciationAndAmortization,2
 depreciation,us-gaap,Depreciation,3
 depreciation,ifrs-full,DepreciationAndAmortisationExpense,1
-research_and_development_expenses,us-gaap,ResearchAndDevelopmentExpense,1
+research_and_development_expenses,us-gaap,ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost,1
+research_and_development_expenses,us-gaap,ResearchAndDevelopmentExpense,2
 research_and_development_expenses,ifrs-full,ResearchAndDevelopmentExpense,1
 total_issued_shares,us-gaap,CommonStockSharesIssued,1
 total_issued_shares,ifrs-full,NumberOfSharesIssued,1

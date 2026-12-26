@@ -16,5 +16,6 @@ select
     nullif(stateOfIncorporationDescription, '') as state_of_incorporation_description,
     nullif(phone, '') as phone,
     nullif(website, '') as website,
-    nullif(investorWebsite, '') as investor_website
+    nullif(investorWebsite, '') as investor_website,
+    businessCountry as business_address_edgar_code
 from {{ ref('raw_companies') }}

@@ -106,6 +106,15 @@ columns:
     title:
       ja: 投資家向けウェブサイト
       en: Investor relations website
+  - name: business_address_country_code
+    title:
+      ja: 主な事業所の国
+      en: Country of business address
+    description:
+      ja: ISO 3166-1 の 2 文字。SEC に届け出た主な事業所（business address）の国で、設立地（state_of_incorporation）とは違うことがあります。住所の無い会社は NULL
+      en: 2 letters of ISO 3166-1. Country of the business address registered with the SEC, which can differ from the place of incorporation (state_of_incorporation). NULL if there is no address
+    entity: country
+    dimension: categorical
   - name: source_url
     title:
       ja: EDGAR の会社のページ
