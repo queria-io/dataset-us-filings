@@ -215,8 +215,8 @@ columns:
       ja: 1 株当たり純利益（基本）
       en: Net income per share (basic)
     description:
-      ja: currency 建て
-      en: Denominated in currency
+      ja: currency 建て。基本と希薄化後が同じで 1 つの要素（EarningsPerShareBasicAndDiluted など）にまとめて書いた書類は、その値
+      en: Denominated in currency. For filings that report basic and diluted as one figure (such as EarningsPerShareBasicAndDiluted), that figure
   - name: dividend_per_share
     title:
       ja: 1 株当たり配当

@@ -68,8 +68,8 @@ columns:
   - name: lei
     title: LEI
     description:
-      ja: 取引主体識別子（Legal Entity Identifier）
-      en: Legal Entity Identifier
+      ja: 取引主体識別子（Legal Entity Identifier）。SEC のファイルに値がある会社はごくわずかで、電話番号など LEI でない値も混ざっています
+      en: Legal Entity Identifier. The SEC file has a value for only a few companies, and some of them are not LEIs, such as phone numbers
   - name: category
     title:
       ja: 提出者の区分
@@ -102,10 +102,16 @@ columns:
     title:
       ja: ウェブサイト
       en: Website
+    description:
+      ja: SEC のファイルにある項目ですが、どの会社も空なので NULL です
+      en: An item in the SEC file, but it is empty for every company, so it is NULL
   - name: investor_website
     title:
       ja: 投資家向けウェブサイト
       en: Investor relations website
+    description:
+      ja: SEC のファイルにある項目ですが、どの会社も空なので NULL です
+      en: An item in the SEC file, but it is empty for every company, so it is NULL
   - name: business_address_country_code
     title:
       ja: 主な事業所の国
