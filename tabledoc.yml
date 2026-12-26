@@ -5,11 +5,11 @@ title:
   en: U.S. Company Filings Data
 description:
   ja: |-
-    米国証券取引委員会（SEC）の EDGAR に提出された、米国の上場会社などの財務データと提出書類の一覧です。10-K・10-Q などの XBRL に書かれた財務の値（company_facts）、会社の一覧（companies）、提出書類の一覧（filings）、科目の一覧（concepts）の 4 つのテーブルにしています。
+    米国証券取引委員会（SEC）の EDGAR に提出された、米国の上場会社などの財務データと提出書類の一覧です。10-K・10-Q などの XBRL に書かれた財務の値と、そこから取り出した年次の財務、会社・提出書類・科目の一覧などのテーブルがあります。
 
     出典：U.S. Securities and Exchange Commission, EDGAR（companyfacts.zip・submissions.zip）。Queria が加工したもので、SEC が内容を保証するものではありません。
   en: |-
-    Financial data and a list of filings of U.S. listed companies and others, submitted to EDGAR of the U.S. Securities and Exchange Commission (SEC). It has four tables: the financial values written in XBRL in Forms 10-K, 10-Q and others (company_facts), a list of companies (companies), a list of filings (filings), and a list of accounting concepts (concepts).
+    Financial data and a list of filings of U.S. listed companies and others, submitted to EDGAR of the U.S. Securities and Exchange Commission (SEC). Its tables include the financial values written in XBRL in Forms 10-K, 10-Q and others, annual financials taken from them, and lists of companies, filings and accounting concepts.
 
     Source: U.S. Securities and Exchange Commission, EDGAR (companyfacts.zip and submissions.zip). Processed by Queria. The SEC does not guarantee the content.
 topics:

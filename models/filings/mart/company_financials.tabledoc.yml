@@ -9,14 +9,14 @@ description:
     - 同じ決算期の書類が複数あるときは、訂正（/A）を除いて最後に受け付けた書類の値です。訂正後の値と、各時点で公表済みだった値は company_financial_history にあります
     - 値は書類が書いたままです。会社をまたいで比べるときは currency と accounting_standard を統一してください
     - 期間の値は、期末に終わる 300〜400 日の期間の値です。比率は同じ書類の値から計算しています
-    - 科目の対応は seeds/financial_items.csv にあります。会社独自の要素は使っていないので、標準の要素で書いていない値は NULL です
+    - 科目の対応は seeds/financial_items.csv にあります。会社独自の要素は使っていないので、標準の要素で書いていない値は NULL です。SEC の一括ファイルに財務の値がまだ入っていない書類は、行がありません（2026 年 12 月時点で、2026 年に提出された IFRS の 20-F の約半分）
   en: |-
     The annual financials of the companies in companies. One row is one fiscal period of one company. Revenue, profit, total assets, and other items are extracted from the XBRL of annual reports (10-K, 20-F, and 40-F) with the same column names as the EDINET financials (mart_company_financials in the edinet dataset).
 
     - When there are several filings for the same fiscal period, the value is from the last accepted filing, excluding amendments (/A). The amended values and the values that had been disclosed at each point in time are in company_financial_history.
     - Values are as the filing reports them. When you compare across companies, standardize currency and accounting_standard.
     - Period values are values for a period of 300 to 400 days that ends at the period end. Ratios are calculated from values in the same filing.
-    - The mapping of concepts is in seeds/financial_items.csv. Company-specific elements are not used, so values that are not reported with a standard element are NULL.
+    - The mapping of concepts is in seeds/financial_items.csv. Company-specific elements are not used, so values that are not reported with a standard element are NULL. A filing has no row while the SEC bulk file has no financial values for it (as of December 2026, about half of the IFRS 20-F filings submitted in 2026).
 primary_key: [cik, period_end]
 sources: [companyfacts, submissions]
 columns:
@@ -189,8 +189,8 @@ columns:
       ja: 1 株当たり純利益（基本）
       en: Net income per share (basic)
     description:
-      ja: currency 建て
-      en: Denominated in currency
+      ja: currency 建て。基本と希薄化後が同じで 1 つの要素（EarningsPerShareBasicAndDiluted など）にまとめて書いた書類は、その値
+      en: Denominated in currency. For filings that report basic and diluted as one figure (such as EarningsPerShareBasicAndDiluted), that figure
   - name: dividend_per_share
     title:
       ja: 1 株当たり配当

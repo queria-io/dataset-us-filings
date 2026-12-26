@@ -63,5 +63,7 @@ research_and_development_expenses,ifrs-full,ResearchAndDevelopmentExpense,1
 total_issued_shares,us-gaap,CommonStockSharesIssued,1
 total_issued_shares,ifrs-full,NumberOfSharesIssued,1
 basic_eps,us-gaap,EarningsPerShareBasic,1
+basic_eps,us-gaap,EarningsPerShareBasicAndDiluted,2
 basic_eps,ifrs-full,BasicEarningsLossPerShare,1
+basic_eps,ifrs-full,BasicAndDilutedEarningsLossPerShare,2
 dividend_per_share,us-gaap,CommonStockDividendsPerShareDeclared,1
