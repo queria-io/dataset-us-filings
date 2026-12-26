@@ -10,6 +10,7 @@ description:
     - 値は書類が書いたままです。会社をまたいで比べるときは currency と accounting_standard を統一してください
     - 期間の値は、期末に終わる 300〜400 日の期間の値です。比率は同じ書類の値から計算しています
     - 科目の対応は seeds/financial_items.csv にあります。会社独自の要素は使っていないので、標準の要素で書いていない値は NULL です。SEC の一括ファイルに財務の値がまだ入っていない書類は、行がありません（2026 年 12 月時点で、2026 年に提出された IFRS の 20-F の約半分）
+    - 親会社と子会社が共同で提出した書類では、数字が付いている会社（多くは親会社）だけに行があります。子会社の数字は SEC の一括ファイルに無いことが多く、その場合は子会社の行がありません
   en: |-
     The annual financials of the companies in companies. One row is one fiscal period of one company. Revenue, profit, total assets, and other items are extracted from the XBRL of annual reports (10-K, 20-F, and 40-F) with the same column names as the EDINET financials (mart_company_financials in the edinet dataset).
 
@@ -17,6 +18,7 @@ description:
     - Values are as the filing reports them. When you compare across companies, standardize currency and accounting_standard.
     - Period values are values for a period of 300 to 400 days that ends at the period end. Ratios are calculated from values in the same filing.
     - The mapping of concepts is in seeds/financial_items.csv. Company-specific elements are not used, so values that are not reported with a standard element are NULL. A filing has no row while the SEC bulk file has no financial values for it (as of December 2026, about half of the IFRS 20-F filings submitted in 2026).
+    - When a parent and its subsidiaries file jointly, only the company the figures are attributed to (usually the parent) has a row. The SEC bulk file often has no figures for the subsidiaries, and in that case they have no row.
 primary_key: [cik, period_end]
 sources: [companyfacts, submissions]
 columns:
@@ -38,8 +40,8 @@ columns:
       ja: 会計年度
       en: Fiscal year
     description:
-      ja: 書類の会計年度（DocumentFiscalYearFocus）
-      en: Fiscal year of the document (DocumentFiscalYearFocus)
+      ja: 書類の会計年度（DocumentFiscalYearFocus）。書いていない書類と、期末の年と 1 年を超えて違う書類（書き誤り）は、期末の日付から決めた年
+      en: Fiscal year of the document (DocumentFiscalYearFocus). When the filing has none, or has one more than a year away from the period end (a filing error), the year is determined from the period end
   - name: period_start
     title:
       ja: 期首
@@ -80,8 +82,8 @@ columns:
       ja: 売上高
       en: Net sales
     description:
-      ja: Revenues、RevenueFromContractWithCustomerExcludingAssessedTax など（IFRS は Revenue）
-      en: Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, etc. (Revenue for IFRS)
+      ja: Revenues、RevenueFromContractWithCustomerExcludingAssessedTax など（IFRS は Revenue）。要素が複数ある書類では、売上原価・売上総利益と合う要素を先に使い、ほかの要素の半分より小さい値（売上高の一部）は使わない
+      en: Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, etc. (Revenue for IFRS). When a filing has several of them, the one consistent with cost of sales and gross profit is used first, and a value less than half of another one (part of revenue) is not used
   - name: cost_of_sales
     title:
       ja: 売上原価
@@ -145,6 +147,13 @@ columns:
     description:
       ja: 親会社の株主に帰属する持分（StockholdersEquity）。IFRS で非支配持分の無い会社が資本合計だけを書いた書類は、資本合計の値
       en: Equity attributable to owners of the parent (StockholdersEquity). For IFRS filings that report only total equity and have no non-controlling interests, the total equity
+  - name: temporary_equity
+    title:
+      ja: 一時的な資本
+      en: Temporary equity
+    description:
+      ja: 償還可能な株式と償還可能な非支配持分。米国基準で負債にも純資産にも入れずに表示する金額で、総資産 = 負債 + 純資産 + 一時的な資本 になる。無い会社と IFRS は NULL
+      en: Redeemable shares and redeemable noncontrolling interests, which US GAAP presents outside both liabilities and equity. Total assets = total liabilities + net assets + temporary equity. NULL for companies without it and for IFRS
   - name: cash_and_equivalents
     title:
       ja: 現金及び現金同等物

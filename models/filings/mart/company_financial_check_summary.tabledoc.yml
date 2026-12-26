@@ -1,0 +1,49 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 年次の財務の検算の件数
+  en: Annual financial value cross-check counts
+description:
+  ja: |-
+    company_financials の値を検算した件数と、合わなかった件数です。1 行が 1 検算・1 会計年度・1 会計基準です。合った割合は `1 - sum(mismatched_rows) / sum(compared_rows)` で計算できます。
+
+    検算の内容は company_financial_checks の説明にあります。比べる値のどちらかが書類に無い決算期は数えません。
+  en: |-
+    Numbers of company_financials values that were cross-checked and that did not match. One row is one check, fiscal year and accounting standard. The match rate is `1 - sum(mismatched_rows) / sum(compared_rows)`.
+
+    The checks are described in company_financial_checks. Fiscal periods whose filing lacks either value are not counted.
+primary_key: [check_name, column_name, fiscal_year, accounting_standard]
+sources: [companyfacts, submissions]
+columns:
+  - name: check_name
+    title:
+      ja: 検算の名前
+      en: Check name
+    description:
+      ja: balance_sheet か gross_profit
+      en: balance_sheet or gross_profit
+    dimension: categorical
+  - name: column_name
+    title:
+      ja: 検算した列
+      en: Checked column
+    description:
+      ja: company_financials の列名
+      en: Column name of company_financials
+    dimension: categorical
+  - name: fiscal_year
+    title:
+      ja: 会計年度
+      en: Fiscal year
+  - name: accounting_standard
+    title:
+      ja: 会計基準
+      en: Accounting standards
+    dimension: categorical
+  - name: compared_rows
+    title:
+      ja: 比べた件数
+      en: Compared values
+  - name: mismatched_rows
+    title:
+      ja: 合わなかった件数
+      en: Mismatched values

@@ -1,0 +1,104 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 年次の財務の検算結果
+  en: Annual financial value cross-check failures
+description:
+  ja: |-
+    company_financials の値のうち、検算が合わなかったものです。1 行が 1 件の不一致です。値は会社が書いたまま直していないので、外れ値に見える値を使う前に、この表に載っていないかを確かめるときに使います。
+
+    - `balance_sheet`: 総資産 = 負債合計 + 純資産 + 一時的な資本（総資産の 1% まで認める）
+    - `gross_profit`: 売上総利益 = 売上高 - 売上原価（売上高の 1% まで認める）
+
+    この表に出た値が誤りとは限りません。`balance_sheet` は、償還可能な株式を標準の要素で書いていない会社でも合いません。`gross_profit` は、売上原価の一部を別の要素で書いている会社でも合いません。比べた件数は company_financial_check_summary にあります。
+  en: |-
+    Values in company_financials that failed a cross-check. One row is one failure. Values are kept as filed, so use this table to check a value that looks like an outlier before you use it.
+
+    - `balance_sheet`: total assets = total liabilities + net assets + temporary equity (tolerance: 1% of total assets).
+    - `gross_profit`: gross profit = revenue - cost of sales (tolerance: 1% of revenue).
+
+    A row here is not necessarily an error. `balance_sheet` also fails for companies that do not report redeemable shares with a standard element, and `gross_profit` for companies that report part of the cost of sales with another element. The number of compared values is in company_financial_check_summary.
+primary_key: [cik, period_end, check_name]
+sources: [companyfacts, submissions]
+columns:
+  - name: cik
+    title:
+      ja: CIK
+      en: CIK
+    description:
+      ja: companies と結合します
+      en: Joins with companies
+  - name: name
+    title:
+      ja: 会社名
+      en: Company name
+  - name: tickers
+    title:
+      ja: ティッカー
+      en: Ticker
+  - name: fiscal_year
+    title:
+      ja: 会計年度
+      en: Fiscal year
+  - name: period_end
+    title:
+      ja: 期末
+      en: End of period
+  - name: accounting_standard
+    title:
+      ja: 会計基準
+      en: Accounting standards
+    dimension: categorical
+  - name: currency
+    title:
+      ja: 通貨
+      en: Currency
+    dimension: categorical
+  - name: check_name
+    title:
+      ja: 検算の名前
+      en: Check name
+    description:
+      ja: balance_sheet か gross_profit
+      en: balance_sheet or gross_profit
+    dimension: categorical
+  - name: column_name
+    title:
+      ja: 検算した列
+      en: Checked column
+    description:
+      ja: company_financials の列名
+      en: Column name of company_financials
+    dimension: categorical
+  - name: value
+    title:
+      ja: 値
+      en: Value
+  - name: expected_value
+    title:
+      ja: 比べた値
+      en: Compared value
+    description:
+      ja: 検算の式の右辺の値
+      en: Right-hand side of the check
+  - name: difference
+    title:
+      ja: 差
+      en: Difference
+    description:
+      ja: value - expected_value
+      en: value - expected_value
+  - name: relative_difference
+    title:
+      ja: 差の割合
+      en: Difference ratio
+    description:
+      ja: difference を expected_value の絶対値で割った値
+      en: difference divided by the absolute value of expected_value
+  - name: accession_number
+    title:
+      ja: 受付番号
+      en: Accession number
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
