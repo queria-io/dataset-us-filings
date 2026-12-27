@@ -93,3 +93,7 @@ SELECT check_name, sum(compared_rows) AS compared,
 FROM us_filings.filings.company_financial_check_summary
 GROUP BY check_name;
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
