@@ -1,7 +1,9 @@
 """SEC EDGAR のデータパイプライン。
 
 1. us_filings: companyfacts.zip と submissions.zip を取得し、Parquet にする
-2. dbt: dbt ビルド
+2. cover_pages: 年次報告書の表紙から、株式の種類ごとの株数を読む
+3. closing_prices: 受渡しの未了 (fails-to-deliver) のファイルから、終値を読む
+4. dbt: dbt ビルド
 """
 
 import logging
@@ -9,7 +11,7 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import us_filings
+from pipelines import closing_prices, cover_pages, us_filings
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("pipelines")
@@ -27,6 +29,8 @@ def dbt_build():
 
 def fetch():
     us_filings.build(DATA, us_filings.fetch(DATA))
+    cover_pages.build(DATA, us_filings.user_agent())
+    closing_prices.build(DATA, us_filings.user_agent())
 
 
 def main():

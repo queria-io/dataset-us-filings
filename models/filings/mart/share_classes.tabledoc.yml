@@ -1,0 +1,98 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 株式の種類ごとの株数と決算期末の時価総額
+  en: Shares outstanding and period-end market capitalization by class of stock
+description:
+  ja: |-
+    年次報告書（10-K・20-F・40-F）の表紙に書かれた株式の種類ごとの株数と、決算期末の終値で計算した時価総額です。1 行が 1 書類の 1 種類です。対象はティッカーのある会社の最新の年次報告書です。会社ごとの合計は company_market_caps にあります。
+
+    - 終値は、SEC が公開する受渡しの未了（fails-to-deliver）のファイルに付いている前の取引日の終値です。受渡しの未了が無かった日の値段は無いので、期末の 1 か月前から提出日の 1 か月後までで、期末に最も近い日の値段を使います
+    - 表紙の株数は提出日のころの数です。値段も、提出日のころにそのティッカーを使っていた証券（証券番号 CUSIP で区別）のものだけを使います。株式の併合や預託証券の比率の変更で CUSIP が替わった会社の、前の証券の値段は使いません
+    - 米国預託証券（ADS）で上場している会社は、1 口が表す株数（underlying_shares）で値段を割ってから株数を掛けています
+    - 値段が見つからない種類と、預託証券が何株を表すか読めない種類は、market_cap_usd が NULL です
+    - 値段の無い種類の株は、同じ会社の種類のうち、値段があって株数の最も多い種類の値段で数えます。1 株の重みが違うと分かっている種類（Berkshire Hathaway の Class A = Class B 1,500 株）は換算します
+    - 表紙から株数を読めなかった書類は、同じ書類の貸借対照表の株数を使います。それも無ければ、純利益 ÷ 1 株当たり純利益で求めます。どれを使ったかは shares_source にあります
+  en: |-
+    The number of shares of each class of stock on the cover of an annual report (10-K, 20-F, and 40-F), and the market capitalization calculated with the closing price at the period end. One row is one class in one filing. It covers the latest annual report of each company with a ticker. Totals by company are in company_market_caps.
+
+    - The closing price is the previous trading day's closing price in the fails-to-deliver files published by the SEC. There is no price for a day without fails, so the price of the day nearest to the period end is used, from one month before the period end to one month after the filing date.
+    - The number of shares on the cover is as of around the filing date. Prices are taken only from the security (identified by CUSIP) that used the ticker around the filing date. When a reverse split or a change of the ADS ratio changed the CUSIP, prices of the earlier security are not used.
+    - For companies listed through American depositary shares (ADS), the price is divided by the number of shares one ADS represents (underlying_shares) and then multiplied by the number of shares.
+    - market_cap_usd is NULL for a class without a price, and for a class whose ADS ratio could not be read.
+    - A class without a price is valued at the price of the class of the same company that has a price and the largest number of shares. Classes known to have a different weight per share (Class A of Berkshire Hathaway = 1,500 shares of Class B) are converted.
+    - When the number of shares could not be read from the cover, the number on the balance sheet of the same filing is used, or else net income divided by earnings per share. shares_source shows which one was used.
+primary_key: [cik, accession_number, class_name]
+sources: [fails_to_deliver, cover_pages]
+columns:
+  - name: cik
+    title: CIK
+    description:
+      ja: companies と結合します
+      en: Joins with companies
+  - name: accession_number
+    title:
+      ja: 受付番号
+      en: Accession number
+    description:
+      ja: filings・company_financials と結合します
+      en: Joins to filings and company_financials
+  - name: period_end
+    title:
+      ja: 期末
+      en: End of period
+  - name: class_name
+    title:
+      ja: 株式の種類
+      en: Class of stock
+    description:
+      ja: 表紙の見出しのまま。種類が 1 つだけで見出しが無い書類は空
+      en: As written on the cover. Empty when the filing has a single class without a heading
+  - name: shares_outstanding
+    title:
+      ja: 発行済株式数
+      en: Shares outstanding
+    description:
+      ja: 10-K は提出日に近い日、20-F と 40-F は決算期末の株数
+      en: As of a date close to the filing date for 10-K, and as of the period end for 20-F and 40-F
+  - name: shares_source
+    title:
+      ja: 株数の出どころ
+      en: Source of the number of shares
+    description:
+      ja: cover は表紙、balance_sheet は貸借対照表、earnings_per_share は純利益 ÷ 1 株当たり純利益（期中の平均の株数）
+      en: cover is the cover page, balance_sheet is the balance sheet, and earnings_per_share is net income divided by earnings per share (the average number of shares during the period)
+  - name: price_symbol
+    title:
+      ja: 値段に使ったティッカー
+      en: Ticker used for the price
+    description:
+      ja: 値段の無い種類は、値段を使った種類のティッカー
+      en: For a class without a price, the ticker of the class whose price is used
+  - name: underlying_shares
+    title:
+      ja: 1 口が表す株数
+      en: Shares represented by one unit
+    description:
+      ja: price_symbol の証券 1 口が表す株数。普通株は 1、預託証券は表紙・書類の本文・預託証券の登録（F-6）のどれかに書いてある数
+      en: Number of shares represented by one unit of price_symbol. 1 for common stock; for depositary shares, the number written on the cover, in the document, or in the registration of the depositary shares (F-6)
+  - name: price_date
+    title:
+      ja: 値段の日付
+      en: Price date
+  - name: price_usd
+    title:
+      ja: 終値（米ドル）
+      en: Closing price (US dollars)
+  - name: market_cap_usd
+    title:
+      ja: 時価総額（米ドル）
+      en: Market capitalization (US dollars)
+    description: price_usd / underlying_shares * shares_outstanding
+  - name: source_url
+    title:
+      ja: 年次報告書の表紙
+      en: Cover page of the annual report
+  - name: price_source_url
+    title:
+      ja: 終値のファイル
+      en: File with the closing price

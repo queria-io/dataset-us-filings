@@ -1,6 +1,6 @@
 # 米国企業の開示データ
 
-米国証券取引委員会（SEC）の [EDGAR](https://www.sec.gov/search-filings) に提出された、米国の上場会社などの財務データと提出書類の一覧を、SQL で集計できるテーブルにしたデータセットです。SEC が毎晩作り直す一括ファイル（companyfacts.zip・submissions.zip）から作ります。
+米国証券取引委員会（SEC）の [EDGAR](https://www.sec.gov/search-filings) に提出された、米国の上場会社などの財務データと提出書類の一覧を、SQL で集計できるテーブルにしたデータセットです。SEC が毎晩作り直す一括ファイル（companyfacts.zip・submissions.zip）から作ります。時価総額は、年次報告書の表紙の株数と、SEC の [Fails-to-Deliver Data](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) にある終値から計算します。
 
 | テーブル | 内容 |
 | --- | --- |
@@ -11,6 +11,8 @@
 | `filings.company_financial_history` | 年次の財務の公表履歴。1 行が 1 社の 1 書類（訂正を含む）。SEC が受け付けた日時 `disclosed_at` つき。CIK の下 3 桁（`shard`）ごとのファイルに分け、CIK の順に並べる |
 | `filings.company_financial_checks` | 1 行が 1 件の検算の不一致。`company_financials` の総資産 = 負債 + 純資産 + 一時的な資本、売上総利益 = 売上高 - 売上原価 が合わなかったもの |
 | `filings.company_financial_check_summary` | 1 行が 1 検算・1 会計年度・1 会計基準。検算で比べた件数と合わなかった件数 |
+| `filings.company_market_caps` | 最新の年次報告書の決算期末の時価総額（概算、米ドル）。1 行が 1 社 |
+| `filings.share_classes` | 年次報告書の表紙にある、株式の種類ごとの株数・決算期末の終値・時価総額。1 行が 1 書類の 1 種類 |
 | `filings.concepts` | 科目の一覧。1 行が 1 科目。英語のラベルと説明 |
 | `filings.source_files` | 取得したファイルの一覧 |
 
@@ -69,6 +71,7 @@ ASOF LEFT JOIN history AS h
 - 親会社と子会社が共同で提出した書類の数字は、SEC の一括ファイルで付いている会社（多くは親会社）だけに入れています。数字の付いていない子会社は、年次の財務に行がありません
 - 年次の財務は標準の要素だけから取るので、会社独自の要素で書いた値は NULL です。値は書類の通貨（`currency`）のままです
 - SEC の一括ファイルに、財務の値がまだ入っていない書類があります（表紙の情報だけがあるか、何もありません）。2026 年に提出された IFRS の 20-F は、約半分がこの状態です（2026 年 12 月時点）。この書類の決算期は年次の財務に出てきません。`filings.filings` には入っています
+- 時価総額は、決算期末の終値に表紙の株数を掛けた概算です。今の時価総額ではありません。値段か株数の分からない種類の株がある会社は `company_market_caps` に行がありません
 - 会社の一覧は XBRL の値がある会社だけです。個人の提出者は入っていません
 - 提出書類の一覧は companies の会社の書類だけです
 - 毎日更新します。前日の提出分は、SEC が一括ファイルを作り直した後（米国東部時間の午前 3 時ごろ）に入ります
