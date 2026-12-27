@@ -6,7 +6,7 @@ EDGAR が書類ごとに作る表紙のページ (R1.htm) を使う。companyfac
 預託証券の登録 (F-6) から読む。
 
 書類は後から変わらないので、公開中のバージョン (FDL_WORKING) にある書類の行は写し、新しい書類だけを取る。
-読み方を変えたときは、環境変数 COVER_REFETCH=1 で全部を取り直す。
+読み方を変えたとき (main への push) と手動の実行では、全部を取り直す。
 """
 
 import html
@@ -204,6 +204,8 @@ _NOT_COMMON = re.compile(
 )
 _PREFERRED = re.compile(r"prefer", re.IGNORECASE)
 _FIXED_DIVIDEND = re.compile(r"%|\bseries\b|cumulative|perpetual|\binterest in\b", re.IGNORECASE)
+# 「preferred」の手前で切れた名前の優先株 (「1/4,000th interest in a share of Series K Noncumulative」)
+_CUT_PREFERRED = re.compile(r"cumulative|\binterest in an? share\b", re.IGNORECASE)
 # 名前が普通株で始まれば、「(including preferred stock purchase rights)」のような付属の権利が続いても普通株
 _COMMON = re.compile(r"^\W*(?:class \w+ )?(?:shares of )?(?:class \w+ )?(?:common|ordinary)\b", re.IGNORECASE)
 _CLASS = re.compile(r"class|series|common|ordinary|stock|share", re.IGNORECASE)
@@ -253,7 +255,10 @@ def _is_only_preferred(section: dict) -> bool:
 
     ブラジルの優先株のように、回号も利率もなく、普通株と並んで売買される株は除かない
     """
-    return _is_preferred(section) and bool(_FIXED_DIVIDEND.search(f"{section['member'] or ''} {section['title'] or ''}"))
+    name = f"{section['member'] or ''} {section['title'] or ''}"
+    if _COMMON.search(section["title"] or ""):
+        return False
+    return bool(_CUT_PREFERRED.search(name) or (_is_preferred(section) and _FIXED_DIVIDEND.search(name)))
 
 
 def share_classes(sections: list[dict], tickers: list[str], has_depositary: bool = False) -> list[dict]:
@@ -275,7 +280,11 @@ def share_classes(sections: list[dict], tickers: list[str], has_depositary: bool
     # 同じティッカーが普通株と預託証券の両方に書いてあるときは、米国で売買されるのは預託証券
     listed.sort(key=lambda s: (known.index(s["symbol"]) if s["symbol"] in known else 0, not is_depositary(s["title"])))
     if not listed and known and not any(s["title"] for s in sections):
-        # 証券の名前が 1 つも無い表紙 (店頭で売買される会社など)。店頭のティッカーは、普通株が F、預託証券が Y で終わる
+        # 証券の名前が 1 つも無い表紙 (店頭で売買される会社など)。5 文字のティッカーは、普通株が F、預託証券が Y、
+        # 優先株が M・N・O・P で終わる
+        known = [t for t in known if not re.fullmatch(r"\w{4}[MNOP]", t)]
+        if not known:
+            return []
         own = next((t for t in known if len(t) == 5 and t.endswith("F")), None)
         title = None if own or not (has_depositary or re.fullmatch(r"\w{4}Y", known[0])) else "American Depositary Shares"
         listed = [{"member": None, "title": title, "symbol": own or known[0], "shares": None}]
@@ -373,9 +382,12 @@ def latest_reports(data: Path) -> list[dict]:
 
 
 def published() -> pa.Table:
-    """公開中のバージョンの share_classes。表がまだ無いか、FDL_WORKING が無い (PR のビルド確認) ときは空"""
+    """公開中のバージョンの share_classes。表がまだ無いか、FDL_WORKING が無い (PR のビルド確認) ときは空。
+
+    読み方を変えたら全部を読み直すので、GitHub Actions では定期実行のときだけ公開中の値を使う
+    """
     working = os.environ.get("FDL_WORKING")
-    if not working or os.environ.get("COVER_REFETCH"):
+    if not working or os.environ.get("GITHUB_EVENT_NAME", "schedule") != "schedule":
         return SCHEMA.empty_table()
     # 表が無いとき、同じ名前の Python の関数 (share_classes) を表の代わりに読もうとしないようにする
     con = duckdb.connect(
