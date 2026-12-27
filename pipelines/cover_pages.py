@@ -377,7 +377,10 @@ def published() -> pa.Table:
     working = os.environ.get("FDL_WORKING")
     if not working or os.environ.get("COVER_REFETCH"):
         return SCHEMA.empty_table()
-    con = duckdb.connect(config={"custom_user_agent": os.environ.get("QUERIA_USER_AGENT", "")})
+    # 表が無いとき、同じ名前の Python の関数 (share_classes) を表の代わりに読もうとしないようにする
+    con = duckdb.connect(
+        config={"custom_user_agent": os.environ.get("QUERIA_USER_AGENT", ""), "python_enable_replacements": False}
+    )
     con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs;")
     con.execute(f"ATTACH 'ducklake:{working.replace("'", "''")}' AS previous (READ_ONLY, META_TYPE 'sqlite')")
     try:
