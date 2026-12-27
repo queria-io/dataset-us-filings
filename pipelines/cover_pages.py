@@ -365,10 +365,13 @@ def latest_reports(data: Path) -> list[dict]:
             )
 
             select
-                a.cik, a.accessionNumber as accession_number, a.form, a.primaryDocument as primary_document, c.tickers,
+                a.cik, a.accessionNumber as accession_number, a.form, a.primaryDocument as primary_document,
+                c.tickers,
                 g.url is not null as has_depositary, g.url as registration_url
             from annual as a
-            join '{data}/companies.parquet' as c on c.cik = a.cik
+            -- 番号が変わった会社は、前の番号の書類を今のティッカーで読む
+            left join '{data}/predecessors.parquet' as p on p.predecessor_cik = a.cik
+            join '{data}/companies.parquet' as c on c.cik = coalesce(p.cik, a.cik)
             left join registration as g on g.cik = a.cik
             where len(c.tickers) > 0
             qualify row_number() over (
