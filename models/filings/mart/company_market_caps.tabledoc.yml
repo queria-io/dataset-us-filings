@@ -25,8 +25,8 @@ columns:
   - name: cik
     title: CIK
     description:
-      ja: companies と結合します
-      en: Joins with companies
+      ja: 年次報告書を出した会社の CIK。companies と結合します。CIK が変わり、自分の年次報告書をまだ出していない会社は前の CIK で、companies の predecessor_cik と結合します。会社名とティッカーは今の会社のものです
+      en: CIK of the company that filed the annual report. Joins with companies. For a company whose CIK changed and that has not filed its own annual report yet, this is the earlier CIK and joins with predecessor_cik in companies. The name and tickers are those of the current company
   - name: name
     title:
       ja: 会社名

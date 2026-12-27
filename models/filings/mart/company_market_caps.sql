@@ -44,8 +44,8 @@ chosen as (
 
 select
     m.cik,
-    c.name,
-    c.tickers,
+    n.name,
+    n.tickers,
     m.accession_number,
     m.period_end,
     m.price_date,
@@ -54,6 +54,8 @@ select
     m.market_cap_usd * m.shares_outstanding / m.cover_shares as market_cap_usd,
     m.source_url
 from chosen as m
-join {{ ref('companies') }} as c on c.cik = m.cik
+-- 番号が変わった会社は、前の番号の書類に今の会社の名前とティッカーを付ける
+left join {{ ref('companies') }} as s on s.predecessor_cik = m.cik
+join {{ ref('companies') }} as n on n.cik = coalesce(s.cik, m.cik)
 where m.shares_outstanding is not null
 order by m.cik

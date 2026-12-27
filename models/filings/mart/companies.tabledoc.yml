@@ -121,6 +121,13 @@ columns:
       en: 2 letters of ISO 3166-1. Country of the business address registered with the SEC, which can differ from the place of incorporation (state_of_incorporation). NULL if there is no address
     entity: country
     dimension: categorical
+  - name: predecessor_cik
+    title:
+      ja: 前の会社の CIK
+      en: CIK of the predecessor
+    description:
+      ja: 持株会社への移行などで CIK が変わり、自分の年次報告書をまだ出していない会社だけに入ります。それまでの年次報告書と財務の値は、この CIK の行にあります。8-K12B などを届け出た会社について、報告書や登録届出書を連名で出した会社が 1 社に決まるときの、その会社の CIK です
+      en: Set only for a company whose CIK changed, for example through a move to a holding company, and that has not filed its own annual report yet. Earlier annual reports and financial values are in the rows of this CIK. It is the CIK of the only company that jointly filed reports or registration statements with a company that filed Form 8-K12B or similar
   - name: source_url
     title:
       ja: EDGAR の会社のページ
