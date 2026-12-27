@@ -13,23 +13,42 @@ description:
 
     Source: U.S. Securities and Exchange Commission, EDGAR (companyfacts.zip, submissions.zip, and annual reports), and Fails-to-Deliver Data. Processed by Queria. The SEC does not guarantee the content.
 topics:
-  - SEC
-  - EDGAR
-  - 米国株
-  - 米国企業
-  - 10-K
-  - 10-Q
-  - 8-K
-  - XBRL
-  - US GAAP
-  - 財務
-  - 財務諸表
-  - 決算
-  - 売上高
-  - 純利益
-  - 時価総額
-  - ティッカー
-  - CIK
+  ja:
+    - SEC
+    - EDGAR
+    - 米国株
+    - 米国企業
+    - 10-K
+    - 10-Q
+    - 8-K
+    - XBRL
+    - US GAAP
+    - 財務
+    - 財務諸表
+    - 決算
+    - 売上高
+    - 純利益
+    - 時価総額
+    - ティッカー
+    - CIK
+  en:
+    - SEC
+    - EDGAR
+    - US stocks
+    - US companies
+    - 10-K
+    - 10-Q
+    - 8-K
+    - XBRL
+    - US GAAP
+    - corporate finance
+    - financial statements
+    - settled accounts
+    - sales
+    - net income
+    - market capitalization
+    - ticker
+    - CIK
 language: ja
 
 # 標準の利用許諾は無い。SEC のサイトの「Website Dissemination」に従う
