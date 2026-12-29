@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: filings.company_market_caps
 title:
   ja: 決算期末の時価総額（会社ごと）
   en: Market capitalization at fiscal period end (by company)

@@ -1,0 +1,118 @@
+{
+  "name": "us_filings",
+  "title": {
+    "ja": "米国企業の開示データ",
+    "en": "U.S. Company Filings Data"
+  },
+  "description": {
+    "ja": "米国証券取引委員会（SEC）の EDGAR に提出された、米国の上場会社などの財務データと提出書類の一覧です。10-K・10-Q などの XBRL に書かれた財務の値と、そこから取り出した年次の財務、会社・提出書類・科目の一覧などのテーブルがあります。\n\n出典：U.S. Securities and Exchange Commission, EDGAR（companyfacts.zip・submissions.zip・年次報告書）と Fails-to-Deliver Data。Queria が加工したもので、SEC が内容を保証するものではありません。",
+    "en": "Financial data and a list of filings of U.S. listed companies and others, submitted to EDGAR of the U.S. Securities and Exchange Commission (SEC). Its tables include the financial values written in XBRL in Forms 10-K, 10-Q and others, annual financials taken from them, and lists of companies, filings and accounting concepts.\n\nSource: U.S. Securities and Exchange Commission, EDGAR (companyfacts.zip, submissions.zip, and annual reports), and Fails-to-Deliver Data. Processed by Queria. The SEC does not guarantee the content."
+  },
+  "topics": {
+    "ja": [
+      "SEC",
+      "EDGAR",
+      "米国株",
+      "米国企業",
+      "10-K",
+      "10-Q",
+      "8-K",
+      "XBRL",
+      "US GAAP",
+      "財務",
+      "財務諸表",
+      "決算",
+      "売上高",
+      "純利益",
+      "時価総額",
+      "ティッカー",
+      "CIK"
+    ],
+    "en": [
+      "SEC",
+      "EDGAR",
+      "US stocks",
+      "US companies",
+      "10-K",
+      "10-Q",
+      "8-K",
+      "XBRL",
+      "US GAAP",
+      "corporate finance",
+      "financial statements",
+      "settled accounts",
+      "sales",
+      "net income",
+      "market capitalization",
+      "ticker",
+      "CIK"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    {
+      "id": "sec-website-dissemination",
+      "title": "SEC.gov Website Dissemination",
+      "url": "https://www.sec.gov/privacy.htm#dissemination",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "companyfacts",
+      "title": "SEC EDGAR companyfacts.zip（XBRL Financial Data API の一括ファイル）",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    {
+      "id": "submissions",
+      "title": "SEC EDGAR submissions.zip（Submissions API の一括ファイル）",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    {
+      "id": "cover_pages",
+      "title": "SEC EDGAR の年次報告書の表紙と本文",
+      "url": "https://www.sec.gov/search-filings"
+    },
+    {
+      "id": "fails_to_deliver",
+      "title": "SEC Fails-to-Deliver Data",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "sec",
+      "title": "U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "temporal_coverage": {
+    "start": "2009-04-15"
+  },
+  "spatial_coverage": [
+    "US"
+  ],
+  "update_frequency": "daily",
+  "synonyms": [
+    "SEC",
+    "EDGAR",
+    "米国株",
+    "10-K",
+    "10-Q",
+    "XBRL",
+    "財務",
+    "決算"
+  ],
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b087-b552-79be-b9e3-a95da3b8ce3a",
+  "repository": "https://github.com/queria-io/dataset-us-filings",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

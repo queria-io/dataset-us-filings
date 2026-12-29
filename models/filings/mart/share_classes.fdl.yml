@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: filings.share_classes
 title:
   ja: 株式の種類ごとの株数と決算期末の時価総額
   en: Shares outstanding and period-end market capitalization by class of stock
