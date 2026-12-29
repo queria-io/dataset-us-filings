@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: filings.company_financials
 title:
   ja: 年次の財務（会社×決算期）
   en: Annual financials (company by fiscal period)

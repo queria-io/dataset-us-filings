@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: filings.company_financial_check_summary
 title:
   ja: 年次の財務の検算の件数
   en: Annual financial value cross-check counts
