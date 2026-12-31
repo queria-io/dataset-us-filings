@@ -5,7 +5,8 @@ EDGAR が書類ごとに作る表紙のページ (R1.htm) を使う。companyfac
 預託証券 1 口が表す株数が表紙に無い会社は、同じ書類の本文の「each ADS represents five ...」から、本文にも無ければ
 預託証券の登録 (F-6) から読む。
 
-書類は後から変わらないので、公開中のバージョン (FDL_WORKING) にある書類の行は写し、新しい書類だけを取る。
+書類は後から変わらないので、最新の年次報告書のうち公開中のバージョン (FDL_WORKING) にあるものは行を写し、
+新しい書類だけを取る。
 読み方を変えたとき (main への push) と手動の実行では、全部を取り直す。
 """
 
@@ -466,9 +467,13 @@ def read_report(report: dict, get) -> list[dict]:
 
 def build(data: Path, user_agent: str) -> None:
     """data/share_classes.parquet を書く"""
-    previous = published()
+    latest = latest_reports(data)
+    # 新しい年次報告書を出した会社の、前の書類の行は写さない
+    keys = {(r["cik"], r["accession_number"]) for r in latest}
+    rows = [row for row in published().to_pylist() if (row["cik"], row["accession_number"]) in keys]
+    previous = pa.Table.from_pylist(rows, schema=SCHEMA)
     known = set(previous["accession_number"].to_pylist())
-    reports = [r for r in latest_reports(data) if r["accession_number"] not in known]
+    reports = [r for r in latest if r["accession_number"] not in known]
     pace = _Pace(INTERVAL_SEC)
 
     def get(url: str) -> str | None:
